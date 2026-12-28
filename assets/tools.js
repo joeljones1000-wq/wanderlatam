@@ -244,7 +244,7 @@ SAM: ["A relaxed bay with gentle water. Good with younger kids.", 4],
 COC: ["The nearest beach town to Liberia airport, and a base for diving.", 3],
 DRA: ["The wild end of the country. Boats in, and guided days in Corcovado.", 3]
 };
-var LAB = { FOR: [0, -27, "middle"], MON: [-22, 12, "end"], MA: [-22, 8, "end"], JAC: [-22, 6, "end"], UVI: [22, 2, "start"], SGD: [18, -14, "start"], TAM: [-22, 6, "end"], NOS: [-22, 0, "end"], STT: [-20, 16, "end"], RIN: [14, -16, "start"], SAR: [0, 36, "middle"], PV: [14, 40, "middle"], TOR: [22, 6, "start"], BIJ: [22, 0, "start"], SAM: [20, 14, "start"], COC: [-22, 4, "end"], DRA: [-22, 6, "end"] };
+var LAB = { FOR: [2, -23, "middle"], MON: [-22, 12, "end"], MA: [-22, 8, "end"], JAC: [-22, 6, "end"], UVI: [22, 2, "start"], SGD: [18, -14, "start"], TAM: [-22, 6, "end"], NOS: [-22, 0, "end"], STT: [-20, 16, "end"], RIN: [14, -16, "start"], SAR: [0, 36, "middle"], PV: [14, 40, "middle"], TOR: [22, 6, "start"], BIJ: [18, -5, "start"], SAM: [20, 14, "start"], COC: [-22, 4, "end"], DRA: [-22, 6, "end"] };
 var WET_SHORT = ["Usually dry", "Some rain", "One of the wettest"];
 function store(k, v) { try { if (v === undefined) return window.localStorage.getItem(k); window.localStorage.setItem(k, v); } catch (e) { return null; } return null; }
 function placeSelect(label, val, airports) {
