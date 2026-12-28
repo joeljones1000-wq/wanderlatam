@@ -223,6 +223,122 @@ var ap = h >= 12 ? "pm" : "am";
 var hh = h % 12 === 0 ? 12 : h % 12;
 return hh + (m ? ":" + (m < 10 ? "0" : "") + m : "") + ap;
 }
+/* Interactive map, drive finder and year table */
+var PHOTO = {"FOR": "https://static.wixstatic.com/media/7fa909_d18d20ce648d4fc7ba69027bf908a91f~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/arenal2.jpg", "MON": "https://static.wixstatic.com/media/7fa909_4e2e044bfecc456098302492c6707926~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/monte3.jpg", "MA": "https://static.wixstatic.com/media/7fa909_12cc2113c6f444cb962ba826c7e25443~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/ma1.jpg", "JAC": "https://static.wixstatic.com/media/7fa909_948aa3355d8b47a88f553d7196fb6db8~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/jac.jpg", "UVI": "https://static.wixstatic.com/media/7fa909_21597bfb399347b5b034615228b7ea5f~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/uvi.jpg", "SGD": "https://static.wixstatic.com/media/7fa909_71255972221545c3aeae398c09f2612e~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/sgd.jpg", "TAM": "https://static.wixstatic.com/media/7fa909_68a66aca63c44622874de97667034313~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/tam.jpg", "NOS": "https://static.wixstatic.com/media/7fa909_87bee533c35042809a9a8a038683d0fd~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/nos.jpg", "STT": "https://static.wixstatic.com/media/7fa909_b0a5505a142246818b172f9f4fbea370~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/stt.jpg", "RIN": "https://static.wixstatic.com/media/7fa909_a83ea31633dc48f0adfef9bd50d0e548~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/rin.jpg", "SAR": "https://static.wixstatic.com/media/7fa909_8d9eed539eb34c63a4ff2701fd8983a8~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/sar.jpg", "PV": "https://static.wixstatic.com/media/7fa909_d9c6ddf40a5e400c8f31d02719e1bb9c~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/pv.jpg", "TOR": "https://static.wixstatic.com/media/7fa909_bb0716c649ca4a49b460cdd7f79de298~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/tor.jpg", "BIJ": "https://static.wixstatic.com/media/7fa909_7c5061afbefd40a2b1c8422501c5fbb6~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/bij.jpg", "SAM": "https://static.wixstatic.com/media/7fa909_1d502bb802c242a7a3ce18cb99690d9d~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/sam.jpg", "COC": "https://static.wixstatic.com/media/7fa909_a3d3547fbc904d1e8befa388532095ff~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/coc.jpg", "DRA": "https://static.wixstatic.com/media/7fa909_c54dbe5283d246b88d34045309415bec~mv2.jpg/v1/fill/w_760,h_460,al_c,q_82/dra.jpg"};
+var ABOUT = {
+FOR: ["Volcano views, hanging bridges, La Fortuna Waterfall and hot springs.", 3],
+MON: ["Cloud forest walks, high bridges and night walks. Cooler, so bring a layer.", 2],
+MA: ["Beaches with forest right behind them, and a small national park full of wildlife.", 4],
+JAC: ["The closest beach town to San José airport, and the base for Carara's macaws.", 2],
+UVI: ["Quieter beaches, waterfalls, and whales offshore in season.", 3],
+SGD: ["A high mountain valley with the most reliable quetzals in the country.", 2],
+TAM: ["Lively beach town with easy surf, about an hour from Liberia airport.", 4],
+NOS: ["Surf, yoga and long empty beaches. Slower roads to reach it.", 4],
+STT: ["Surf town at the tip of the Nicoya Peninsula. Reached by ferry or a long drive.", 4],
+RIN: ["Dry forest, bubbling mud and waterfalls, about an hour from Liberia airport.", 2],
+SAR: ["Lowland rainforest on the Caribbean side, great for birds and rafting.", 2],
+PV: ["Caribbean food, bikes instead of cars, and beaches backed by palms.", 4],
+TOR: ["No roads in. Canals by boat, and nesting turtles in season.", 2],
+BIJ: ["The bright blue waterfall at Río Celeste, and a quiet farming town to stay in.", 2],
+SAM: ["A relaxed bay with gentle water. Good with younger kids.", 4],
+COC: ["The nearest beach town to Liberia airport, and a base for diving.", 3],
+DRA: ["The wild end of the country. Boats in, and guided days in Corcovado.", 3]
+};
+var LAB = { FOR: [0, -27, "middle"], MON: [-22, 12, "end"], MA: [-22, 8, "end"], JAC: [-22, 6, "end"], UVI: [22, 2, "start"], SGD: [18, -14, "start"], TAM: [-22, 6, "end"], NOS: [-22, 0, "end"], STT: [-20, 16, "end"], RIN: [14, -16, "start"], SAR: [0, 36, "middle"], PV: [14, 40, "middle"], TOR: [22, 6, "start"], BIJ: [22, 0, "start"], SAM: [20, 14, "start"], COC: [-22, 4, "end"], DRA: [-22, 6, "end"] };
+var WET_SHORT = ["Usually dry", "Some rain", "One of the wettest"];
+function store(k, v) { try { if (v === undefined) return window.localStorage.getItem(k); window.localStorage.setItem(k, v); } catch (e) { return null; } return null; }
+function placeSelect(label, val, airports) {
+var o = airports ? '<optgroup label="Airports"><option value="SJO"' + (val === "SJO" ? " selected" : "") + ">" + P.SJO + '</option><option value="LIR"' + (val === "LIR" ? " selected" : "") + ">" + P.LIR + "</option></optgroup>" : "";
+return '<select aria-label="' + label + '">' + o + GROUPS.map(function (g) { return '<optgroup label="' + g[0] + '">' + g[1].map(function (c) { return '<option value="' + c + '"' + (c === val ? " selected" : "") + ">" + P[c] + "</option>"; }).join("") + "</optgroup>"; }).join("") + "</select>";
+}
+var ex = document.querySelector("[data-explorer]");
+if (ex) (function () {
+var mapEl = ex.querySelector("[data-map]"), panel = ex.querySelector("[data-panel]"), tripEl = ex.querySelector("[data-trip]");
+var month = parseInt(store("nwd-month"), 10) || new Date().getMonth() + 1;
+if (!(month >= 1 && month <= 12)) month = 1;
+var sel = "FOR", trip = [];
+try { trip = (JSON.parse(store("nwd-trip") || "[]") || []).filter(function (t) { return ABOUT[t.c] && t.n >= 1 && t.n <= 14; }); } catch (e) { trip = []; }
+function wetOf(c) { return WET[REGION[c]][month - 1]; }
+var pins = Object.keys(ABOUT).map(function (c) {
+var p = XY[c], l = LAB[c];
+return '<g class="pin" data-c="' + c + '" transform="translate(' + p[0] + "," + p[1] + ')"><circle r="25" class="pin-hit"/><circle r="15" class="pin-dot"/>' +
+'<path class="drop d1" d="M0,-8C4,-2 6,1 6,4A6,6 0 0 1 -6,4C-6,1 -4,-2 0,-8Z"/><g class="drop d2"><path d="M-5,-7C-2,-2 0,0 0,3A5,5 0 0 1 -10,3C-10,0 -8,-2 -5,-7Z"/><path d="M6,-5C9,0 11,2 11,5A5,5 0 0 1 1,5C1,2 3,0 6,-5Z"/></g>' +
+'<text x="' + l[0] + '" y="' + l[1] + '" text-anchor="' + l[2] + '">' + SHORT[c] + "</text></g>";
+}).join("");
+mapEl.innerHTML = '<svg viewBox="-110 20 760 545" role="group" aria-label="Map of Costa Rica"><path class="x-land" d="' + MAPD + '"/><path class="x-line" d=""/>' +
+["SJO", "LIR"].map(function (c) { var p = XY[c]; return '<g class="air" transform="translate(' + p[0] + "," + p[1] + ')"><rect x="-8" y="-8" width="16" height="16" rx="4"/><text x="' + (c === "SJO" ? 14 : 12) + '" y="' + (c === "SJO" ? 5 : 6) + '">' + c + "</text></g>"; }).join("") + pins + "</svg>" +
+'<ul class="ex-key"><li class="k0">Usually dry</li><li class="k1">Some rain, mostly afternoons</li><li class="k2">Among the wettest months</li></ul>' +
+'<label class="ex-pick">Pick from a list ' + placeSelect("Place", sel, false) + "</label>";
+var line = mapEl.querySelector(".x-line"), pick = mapEl.querySelector("select");
+function drawMap() {
+mapEl.querySelectorAll(".pin").forEach(function (g) {
+var c = g.getAttribute("data-c"), w = wetOf(c), inTrip = trip.some(function (t) { return t.c === c; });
+g.setAttribute("class", "pin w" + w + (c === sel ? " on" : "") + (inTrip ? " in" : ""));
+});
+pick.value = sel;
+line.setAttribute("d", trip.length ? "M" + XY[trip[0].c].join(",") + trip.slice(1).map(function (t) { return "L" + XY[t.c].join(","); }).join("") : "");
+ex.querySelectorAll("[data-m]").forEach(function (b) { b.setAttribute("aria-pressed", parseInt(b.getAttribute("data-m"), 10) === month ? "true" : "false"); });
+}
+function drawPanel() {
+var w = wetOf(sel), a = ABOUT[sel], last = trip.length ? trip[trip.length - 1].c : null, inTrip = trip.some(function (t) { return t.c === sel; });
+panel.innerHTML = '<img src="' + PHOTO[sel] + '" width="760" height="460" alt="' + esc(P[sel]) + '">' +
+"<h3>" + esc(P[sel]) + "</h3><p>" + esc(a[0]) + "</p>" +
+'<dl><div><dt>' + MONTHS[month - 1] + '</dt><dd class="w' + w + '">' + WET_SHORT[w] + "</dd></div>" +
+"<div><dt>From San José airport</dt><dd>" + fmtH(hrs("SJO", sel)) + "</dd></div><div><dt>From Liberia airport</dt><dd>" + fmtH(hrs("LIR", sel)) + "</dd></div>" +
+(last && last !== sel ? "<div><dt>From " + esc(SHORT[last]) + "</dt><dd>" + fmtH(hrs(last, sel)) + "</dd></div>" : "") +
+"<div><dt>Nights I'd give it</dt><dd>" + a[1] + "</dd></div></dl>" +
+'<button type="button" class="btn" data-add-place' + (inTrip ? " disabled" : "") + ">" + (inTrip ? "In your trip" : "Add to my trip") + "</button>";
+}
+function drawTrip() {
+if (!trip.length) { tripEl.innerHTML = '<p class="ex-empty">Your trip is empty. Add two or three places and I\'ll show you the driving.</p>'; return; }
+var a = hrs("LIR", trip[0].c) + 0.5 < hrs("SJO", trip[0].c) ? "LIR" : "SJO", e = trip[trip.length - 1].c, d = hrs("LIR", e) + 0.5 < hrs("SJO", e) ? "LIR" : "SJO";
+var h = hrs(a, trip[0].c) + hrs(e, d), n = 0;
+trip.forEach(function (t, i) { n += t.n; if (i) h += hrs(trip[i - 1].c, t.c); });
+var r = [a].concat(trip.map(function (t) { return t.c + t.n; })).concat([d]).join("-");
+tripEl.innerHTML = '<ol>' + trip.map(function (t, i) { return '<li><b>' + esc(SHORT[t.c]) + '</b><span class="n"><button type="button" data-less="' + i + '" aria-label="One night fewer in ' + esc(SHORT[t.c]) + '">−</button>' + t.n + (t.n === 1 ? " night" : " nights") + '<button type="button" data-more="' + i + '" aria-label="One night more in ' + esc(SHORT[t.c]) + '">+</button></span><button type="button" class="x" data-drop="' + i + '">Remove</button></li>'; }).join("") + "</ol>" +
+'<div class="ex-sum"><p><b>' + n + (n === 1 ? " night" : " nights") + ", about " + fmtH(h) + " of driving</b><br>In through " + P[a] + ", home from " + P[d] + '.</p><a class="btn" href="check.html?r=' + r + "&m=" + month + '">Check this trip</a></div>';
+}
+function all() { store("nwd-trip", JSON.stringify(trip)); store("nwd-month", String(month)); drawMap(); drawPanel(); drawTrip(); }
+ex.addEventListener("click", function (ev) {
+var g = ev.target.closest(".pin");
+if (g) { sel = g.getAttribute("data-c"); drawMap(); drawPanel(); return; }
+var b = ev.target.closest("button"); if (!b) return;
+if (b.hasAttribute("data-m")) month = parseInt(b.getAttribute("data-m"), 10);
+else if (b.hasAttribute("data-add-place")) trip.push({ c: sel, n: ABOUT[sel][1] });
+else if (b.hasAttribute("data-drop")) trip.splice(+b.getAttribute("data-drop"), 1);
+else if (b.hasAttribute("data-less")) { var t = trip[+b.getAttribute("data-less")]; t.n = Math.max(1, t.n - 1); }
+else if (b.hasAttribute("data-more")) { var u = trip[+b.getAttribute("data-more")]; u.n = Math.min(14, u.n + 1); }
+else return;
+all();
+});
+pick.addEventListener("change", function () { sel = pick.value; drawMap(); drawPanel(); });
+all();
+})();
+var far = document.querySelector("[data-far]");
+if (far) (function () {
+far.innerHTML = '<div class="far-pick"><label>From ' + placeSelect("From", "FOR", true) + "</label><label>To " + placeSelect("To", "MON", true) + '</label></div><p class="far-out" aria-live="polite"></p>';
+var s = far.querySelectorAll("select"), out = far.querySelector(".far-out");
+function go() {
+var a = s[0].value, b = s[1].value;
+if (a === b) { out.innerHTML = "<b>Pick two different places.</b>"; return; }
+var h = hrs(a, b), by = 17.75 - h - 1, extra = "";
+if ((a === "FOR" && b === "MON") || (a === "MON" && b === "FOR")) extra = " A jeep, boat and jeep transfer across the lake saves about an hour.";
+if (a === "TOR" || b === "TOR") extra = " That includes the boat, because there's no road in.";
+if (a === "DRA" || b === "DRA") extra = " Most people do the last part by boat from Sierpe.";
+out.innerHTML = "<b>About " + fmtH(h) + "</b><span>" + (by < 7 ? "Too long to do comfortably in daylight. Break it up with a night on the way." : "Leave by " + clock(by) + " to get there before dark.") + extra + "</span>";
+}
+far.addEventListener("change", go); go();
+})();
+var year = document.querySelector("[data-year]");
+if (year) (function () {
+var rows = [["Arenal and the north", "north"], ["Monteverde", "cloud"], ["Guanacaste beaches", "pacn"], ["Manuel Antonio and Jacó", "pacc"], ["Uvita and the Osa", "pacs"], ["San Gerardo de Dota", "high"], ["Caribbean coast", "carib"]];
+var seas = JSON.parse(year.getAttribute("data-seasons"));
+year.innerHTML = '<table class="year"><thead><tr><td></td>' + MONTHS.map(function (m) { return '<th scope="col"><abbr title="' + m + '">' + m.slice(0, 3) + "</abbr></th>"; }).join("") + "</tr></thead><tbody>" +
+rows.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th>" + WET[r[1]].map(function (w) { return '<td class="w' + w + '"><span class="visually-hidden">' + WET_SHORT[w] + "</span></td>"; }).join("") + "</tr>"; }).join("") +
+seas.map(function (r) { var on = r[1].split(" "); return '<tr class="wild"><th scope="row">' + r[0] + "</th>" + MONTHS.map(function (m, i) { var y = on.indexOf(String(i + 1)) > -1; return "<td" + (y ? ' class="yes"><span class="visually-hidden">Yes</span>' : ">") + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>" +
+'<ul class="ex-key"><li class="k0">Usually dry</li><li class="k1">Some rain, mostly afternoons</li><li class="k2">Among the wettest months</li><li class="k3">Best time for it</li></ul>';
+})();
+
 if (checker) {
 var birdMode = new URLSearchParams(location.search).get("for") === "birding";
 var listEl = checker.querySelector("[data-stops]");
@@ -489,7 +605,7 @@ betterHtml +
 (flagsHtml ? "<h3>Worth fixing</h3><ul class=\"flags\">" + flagsHtml + "</ul>" : "") +
 (tipsHtml ? "<h3>Worth a thought</h3><ul class=\"flags\">" + tipsHtml + "</ul>" : "") +
 (goodHtml ? "<h3>Good to know for your stops</h3><ul class=\"ticks\">" + goodHtml + "</ul>" : "") +
-'<div class="share-row"><button type="button" class="btn secondary" data-share>Share my route</button><span class="share-msg" aria-live="polite"></span></div>' +
+'<div class="share-row"><button type="button" class="btn secondary" data-share>Share my route</button><button type="button" class="btn secondary" data-print>Print or save as PDF</button><span class="share-msg" aria-live="polite"></span></div>' +
 '<div class="callout">' + cta + "</div>";
 out.setAttribute("data-score", score);
 refreshPrices();
@@ -505,6 +621,7 @@ var order = t.getAttribute("data-apply").split(",").map(Number);
 load(order.map(function (i) { return [stops[i].code, stops[i].n]; }), arrive.value, depart.value);
 run();
 }
+if (t.hasAttribute("data-print")) window.print();
 if (t.hasAttribute("data-share")) {
 var url = location.origin + location.pathname + "?" + encodeRoute();
 var text = "My Costa Rica route scored " + out.getAttribute("data-score") + "/10 on the Wander Latam route checker. What would you change?";

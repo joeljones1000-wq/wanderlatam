@@ -11,64 +11,56 @@
 <meta property="og:url" content="https://joeljones1000-wq.github.io/wanderlatam/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wander Latam">
-<meta property="og:image" content="https://joeljones1000-wq.github.io/wanderlatam/assets/share.png">
+<meta property="og:image" content="https://static.wixstatic.com/media/7fa909_d18d20ce648d4fc7ba69027bf908a91f~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_82/arenal2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wander Latam. Costa Rica, planned around you. No wasted days.">
+<meta property="og:image:alt" content="Arenal Volcano, Costa Rica">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#123d2e">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://static.wixstatic.com" >
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261228">
-<script src="assets/app.js?v=20261228" defer></script>
-<script src="assets/tools.js?v=20261228" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=20261228b">
+<script src="assets/app.js?v=20261228b" defer></script>
+<script src="assets/tools.js?v=20261228b" defer></script>
 </head>
 <body>
 <div id="site-head"></div>
 <main id="main">
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Costa Rica, planned around you. No wasted days.</h1>
-      <p class="lead">I've been planning Costa Rica trips for five years. I help you dodge the long drives, wrong coasts and sold-out parks that eat into a trip.</p>
-      <div class="paths">
-        <a class="path" href="plan.html"><span class="path-tag">Trips</span><b>A Costa Rica trip</b><span>Volcanoes, wildlife and beaches, in an order that works. For couples, families and first trips.</span></a>
-        <a class="path path-bird" href="birding.html"><span class="path-tag">Birding</span><b>A birding trip</b><span>Elevations, lodges, guides and early mornings, planned around the birds you're after.</span></a>
+<section class="cover-hero">
+  <img class="cover-img" src="https://static.wixstatic.com/media/7fa909_d18d20ce648d4fc7ba69027bf908a91f~mv2.jpg/v1/fill/w_1900,h_1180,al_c,q_82/arenal2.jpg" srcset="https://static.wixstatic.com/media/7fa909_d18d20ce648d4fc7ba69027bf908a91f~mv2.jpg/v1/fill/w_480,h_298,al_c,q_82/arenal2.jpg 480w, https://static.wixstatic.com/media/7fa909_d18d20ce648d4fc7ba69027bf908a91f~mv2.jpg/v1/fill/w_800,h_497,al_c,q_82/arenal2.jpg 800w, https://static.wixstatic.com/media/7fa909_d18d20ce648d4fc7ba69027bf908a91f~mv2.jpg/v1/fill/w_1200,h_745,al_c,q_82/arenal2.jpg 1200w, https://static.wixstatic.com/media/7fa909_d18d20ce648d4fc7ba69027bf908a91f~mv2.jpg/v1/fill/w_1900,h_1180,al_c,q_82/arenal2.jpg 1900w" sizes="100vw" width="1900" height="1180" alt="Arenal Volcano rising above the forest under white cloud" fetchpriority="high">
+  <div class="wrap cover-copy">
+    <h1>Costa Rica, planned around you. No wasted days.</h1>
+    <p>I've been planning Costa Rica trips for five years. I help you dodge the long drives, wrong coasts and sold-out parks that eat into a trip.</p>
+    <div class="btn-row"><a class="btn" href="plan.html">Plan my trip</a><a class="btn ghost" href="birding.html">Plan a birding trip</a></div>
+  </div>
+</section>
+
+<section class="explore-band" id="explore">
+  <div class="wrap">
+    <h2>When are you going?</h2>
+    <p class="lead">Tap a month and see where it's dry. Then tap a place to see what's there, how far it is, and add it to your trip.</p>
+    <div class="explorer" data-explorer>
+      <div class="ex-months" role="group" aria-label="Month"><button type="button" data-m="1" aria-label="January">Jan</button><button type="button" data-m="2" aria-label="February">Feb</button><button type="button" data-m="3" aria-label="March">Mar</button><button type="button" data-m="4" aria-label="April">Apr</button><button type="button" data-m="5" aria-label="May">May</button><button type="button" data-m="6" aria-label="June">Jun</button><button type="button" data-m="7" aria-label="July">Jul</button><button type="button" data-m="8" aria-label="August">Aug</button><button type="button" data-m="9" aria-label="September">Sep</button><button type="button" data-m="10" aria-label="October">Oct</button><button type="button" data-m="11" aria-label="November">Nov</button><button type="button" data-m="12" aria-label="December">Dec</button></div>
+      <div class="ex-grid">
+        <div class="ex-map" data-map></div>
+        <div class="ex-panel" data-panel aria-live="polite"></div>
       </div>
-      <div class="chooser" id="chooser" aria-live="polite">
-        <p class="chooser-kicker">Not sure where to start? Three taps, no email needed.</p>
-        <div data-chooser-body>
-          <div class="opts">
-            <a class="opt" href="route.html">Dreaming about it. Nothing booked yet</a>
-            <a class="opt" href="plan.html#form">Flights booked. Need to plan the rest</a>
-            <a class="opt" href="check.html">I've made a plan. Will it work?</a>
-            <a class="opt" href="birding.html#form">It's a birding trip</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="days" role="img" aria-label="Ten days in Costa Rica. The trip a lot of people plan loses about three days. A planned trip uses all ten.">
-      <h2>Ten days in Costa Rica: an example</h2>
-      <div class="days-row">
-        <div class="days-label"><span>The trip a lot of people plan</span><span>7 good days</span></div>
-        <ul class="day-tiles"><li></li><li></li><li class="lost"></li><li></li><li></li><li class="lost"></li><li></li><li></li><li class="lost"></li><li></li></ul>
-      </div>
-      <div class="days-row yours">
-        <div class="days-label"><span>Your trip, planned</span><span>10 good days</span></div>
-        <ul class="day-tiles"><li class="good" style="--i:0"></li><li class="good" style="--i:1"></li><li class="good" style="--i:2"></li><li class="good" style="--i:3"></li><li class="good" style="--i:4"></li><li class="good" style="--i:5"></li><li class="good" style="--i:6"></li><li class="good" style="--i:7"></li><li class="good" style="--i:8"></li><li class="good" style="--i:9"></li></ul>
-      </div>
-      <ul class="days-key"><li>A day gone on a long drive, the wrong weather or a sold-out park</li></ul>
+      <div class="ex-trip" data-trip></div>
+      <noscript><p>The map needs JavaScript switched on. You can still <a href="route.html">read my 10-day route</a>.</p></noscript>
     </div>
   </div>
 </section>
 
-<section class="band-mist">
-  <div class="wrap">
-    <h2>Where first trips usually go wrong</h2>
-    <p>None of these are disasters. They just quietly eat days you can't get back.</p>
-    <ul class="losses">
+<section class="wrong">
+  <div class="wrap wrong-grid">
+    <figure class="wrong-pic"><img src="https://static.wixstatic.com/media/7fa909_1084de62b42144ed87911866ceb53133~mv2.jpg/v1/fill/w_800,h_1000,al_c,q_82/sloth1.jpg" srcset="https://static.wixstatic.com/media/7fa909_1084de62b42144ed87911866ceb53133~mv2.jpg/v1/fill/w_480,h_600,al_c,q_82/sloth1.jpg 480w, https://static.wixstatic.com/media/7fa909_1084de62b42144ed87911866ceb53133~mv2.jpg/v1/fill/w_800,h_1000,al_c,q_82/sloth1.jpg 800w" sizes="(min-width: 900px) 34vw, 100vw" width="800" height="1000" alt="A three-toed sloth holding onto a stem" loading="lazy"><figcaption>Slow is good. Four hours in a car isn't.</figcaption></figure>
+    <div>
+      <h2>Where first trips usually go wrong</h2>
+      <p>None of these are disasters. They just quietly eat days you can't get back.</p>
+      <ul class="losses">
       <li><strong>Arenal and Monteverde look like neighbours.</strong> By road they're about 3 to 4 hours apart, all the way round the lake. Squeeze both into three days and one of them happens in the car.</li>
       <li><strong>Manuel Antonio is shut on Tuesdays.</strong> Tickets are online only, there's no buying at the gate, and numbers are capped each day. In busy months people turn up and can't get in.</li>
       <li><strong>The rental car that looked cheap online.</strong> Third-party liability insurance is required by law in Costa Rica and can't be taken off, but it's often missing from the price you see when you book. Plenty of people find out at the desk.</li>
@@ -76,47 +68,58 @@
       <li><strong>The wrong coast for your month.</strong> The Pacific side's dry season runs roughly December to April. In September and October, the Caribbean side is usually the drier one.</li>
       <li><strong>The wrong airport.</strong> Liberia is about an hour from Tamarindo. San José is usually closer for Manuel Antonio and the Caribbean. Pick the wrong one and your trip can start with an extra half day on the road.</li>
     </ul>
+    </div>
+  </div>
+</section>
+
+<section class="far-band">
+  <div class="wrap far-grid">
+    <div>
+      <h2>How far is it really?</h2>
+      <p>A map makes a four-hour drive look like a short hop. Check before you book.</p>
+    </div>
+    <div class="far" data-far></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <h2>How can I help?</h2>
-    <ul class="doors">
-      <li class="door">
-        <h3>Plan my trip</h3>
-        <p>Tell me your dates and what you love. You get a day-by-day plan with every booking link, and you book it all yourself. <b>From <span data-usd="169">$169</span>.</b></p>
-        <a class="btn" href="plan.html">See trip plans</a>
-      </li>
-      <li class="door">
-        <h3>Plan my birding trip</h3>
-        <p>Built around the birds you're after, the right elevations, and the early mornings when they're out. <b>From <span data-usd="229">$229</span>.</b></p>
-        <a class="btn" href="birding.html">See birding plans</a>
-      </li>
-      <li class="door">
-        <h3>Plan it yourself</h3>
-        <p>Start with my free 10-day route, or grab a guide and do the rest on your own.</p>
-        <a class="btn" href="route.html">See the free route</a>
-      </li>
-      <li class="door">
-        <h3>Check a plan you've made</h3>
-        <p>Put your stops into my free route checker and see your real drive times, and what'll catch you out, before you book. <b>Free.</b></p>
-        <a class="btn" href="check.html">Check my route</a>
-      </li>
-    </ul>
+    <div class="big-doors">
+      <a class="big-door" href="plan.html"><img src="https://static.wixstatic.com/media/7fa909_12cc2113c6f444cb962ba826c7e25443~mv2.jpg/v1/fill/w_1200,h_900,al_c,q_82/ma1.jpg" srcset="https://static.wixstatic.com/media/7fa909_12cc2113c6f444cb962ba826c7e25443~mv2.jpg/v1/fill/w_480,h_360,al_c,q_82/ma1.jpg 480w, https://static.wixstatic.com/media/7fa909_12cc2113c6f444cb962ba826c7e25443~mv2.jpg/v1/fill/w_800,h_600,al_c,q_82/ma1.jpg 800w, https://static.wixstatic.com/media/7fa909_12cc2113c6f444cb962ba826c7e25443~mv2.jpg/v1/fill/w_1200,h_900,al_c,q_82/ma1.jpg 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="900" alt="Turquoise water and forest at Manuel Antonio" loading="lazy"><span class="big-door-copy"><b>Plan my trip</b><span>A day-by-day plan with every booking link. You book it all direct.</span><em>From <span data-usd="169">$169</span></em></span></a>
+      <a class="big-door" href="birding.html"><img src="https://static.wixstatic.com/media/7fa909_29772ea745a646138782585fae2e81f4~mv2.jpg/v1/fill/w_1200,h_900,al_c,q_82/quetzal1.jpg" srcset="https://static.wixstatic.com/media/7fa909_29772ea745a646138782585fae2e81f4~mv2.jpg/v1/fill/w_480,h_360,al_c,q_82/quetzal1.jpg 480w, https://static.wixstatic.com/media/7fa909_29772ea745a646138782585fae2e81f4~mv2.jpg/v1/fill/w_800,h_600,al_c,q_82/quetzal1.jpg 800w, https://static.wixstatic.com/media/7fa909_29772ea745a646138782585fae2e81f4~mv2.jpg/v1/fill/w_1200,h_900,al_c,q_82/quetzal1.jpg 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="900" alt="A male Resplendent Quetzal on a mossy stump" loading="lazy"><span class="big-door-copy"><b>Plan my birding trip</b><span>Built around the birds you're after, and the mornings when they're out.</span><em>From <span data-usd="229">$229</span></em></span></a>
+    </div>
+    <div class="free-row">
+      <p><b>Rather do it yourself?</b> These are free, and none of them ask for your email.</p>
+      <ul><li><a href="check.html">Route checker</a><span>A score out of 10, before you book</span></li><li><a href="route.html">My 10-day route</a><span>The one I'd give a friend</span></li><li><a href="birds.html">Bird finder</a><span>Where to see the birds you want</span></li></ul>
+    </div>
+    <div class="chooser" id="chooser" aria-live="polite">
+      <p class="chooser-kicker">Not sure where to start? Three taps, no email needed.</p>
+      <div data-chooser-body><div class="opts"><a class="opt" href="route.html">Dreaming about it. Nothing booked yet</a><a class="opt" href="plan.html#form">Flights booked. Need to plan the rest</a><a class="opt" href="check.html">I've made a plan. Will it work?</a><a class="opt" href="birding.html#form">It's a birding trip</a></div></div>
+    </div>
   </div>
 </section>
 
 <section class="band-canopy">
-  <div class="wrap">
-    <h2>How a trip plan works</h2>
-    <p class="lead">About five minutes of your time. I do the rest. Trip plans start at <span data-usd="169">$169</span>, with a <span data-usd="49">$49</span> deposit that comes off the total and comes back if the draft isn't right for you.</p>
-    <ol class="steps">
-      <li><h3>Tell me about your trip</h3><p>A short form: dates, who's coming, budget, and the things you'd hate to miss.</p></li>
-      <li><h3>Get your draft</h3><p>Your route, where to stay each night, drive times, and your first days written out in full. Change anything you like.</p></li>
-      <li><h3>Book it yourself</h3><p>Your final plan links every hotel, tour and shuttle, and tells you what to book first. You book direct with them.</p></li>
-    </ol>
-    <div class="btn-row"><a class="btn" href="plan.html#form">Start my trip plan</a></div>
+  <div class="wrap works-grid">
+    <div>
+      <h2>How a trip plan works</h2>
+      <p class="lead">About five minutes of your time. I do the rest. The deposit to start is <span data-usd="49">$49</span>. It comes off the total, and you get it back if the draft isn't right for you.</p>
+      <ol class="steps steps-col">
+        <li><h3>Tell me about your trip</h3><p>A short form: dates, who's coming, budget, and the things you'd hate to miss.</p></li>
+        <li><h3>Get your draft</h3><p>Your route, where to stay each night, drive times, and your first days written out in full. Change anything you like.</p></li>
+        <li><h3>Book it yourself</h3><p>Your final plan links every hotel, tour and shuttle, and tells you what to book first.</p></li>
+      </ol>
+      <div class="btn-row"><a class="btn" href="plan.html#form">Start my trip plan</a><a class="quiet-link" href="plan.html#sample">Read the full sample day</a></div>
+    </div>
+    <div class="phone" role="img" aria-label="Example of a day in a trip plan, shown on a phone: Day 3, Arenal, the volcano day">
+      <div class="phone-in">
+        <img src="https://static.wixstatic.com/media/7fa909_40c1682c35914f4d8662aa64049c547e~mv2.jpg/v1/fill/w_480,h_304,al_c,q_82/fall1.jpg" srcset="https://static.wixstatic.com/media/7fa909_40c1682c35914f4d8662aa64049c547e~mv2.jpg/v1/fill/w_480,h_304,al_c,q_82/fall1.jpg 480w" sizes="320px" width="600" height="380" alt="" loading="lazy">
+        <p class="ph-day">Day 3: Arenal, the volcano day</p>
+        <ol><li><b>6:30am</b>Breakfast early, before the cloud builds</li><li><b>7:30am</b>Hanging bridges, before the tour groups</li><li><b>10:30am</b>La Fortuna Waterfall</li><li><b>12:30pm</b>Lunch in town, then a slow afternoon</li><li><b>6:00pm</b>Hot springs</li></ol>
+        <p class="ph-rain"><b>If it pours:</b> swap the bridges for a chocolate tour.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -130,14 +133,15 @@
   </div>
 </section>
 
-<section class="band-mist">
+<section class="end-shot">
+  <img class="cover-img" src="https://static.wixstatic.com/media/7fa909_831eb4e6de2c4c73a4f2a9e3762513f1~mv2.jpg/v1/fill/w_1900,h_878,al_c,q_82/ma2.jpg" srcset="https://static.wixstatic.com/media/7fa909_831eb4e6de2c4c73a4f2a9e3762513f1~mv2.jpg/v1/fill/w_480,h_222,al_c,q_82/ma2.jpg 480w, https://static.wixstatic.com/media/7fa909_831eb4e6de2c4c73a4f2a9e3762513f1~mv2.jpg/v1/fill/w_800,h_370,al_c,q_82/ma2.jpg 800w, https://static.wixstatic.com/media/7fa909_831eb4e6de2c4c73a4f2a9e3762513f1~mv2.jpg/v1/fill/w_1200,h_555,al_c,q_82/ma2.jpg 1200w, https://static.wixstatic.com/media/7fa909_831eb4e6de2c4c73a4f2a9e3762513f1~mv2.jpg/v1/fill/w_1900,h_878,al_c,q_82/ma2.jpg 1900w" sizes="100vw" width="1900" height="878" alt="Sunset over Manuel Antonio beach" loading="lazy">
   <div class="wrap">
     <h2>Your trip is too short to waste a day of it.</h2>
-    <p>Takes about five minutes. Nothing to pay until you're happy to go ahead. <a href="plan.html#prices">See all prices</a></p>
-    <div class="btn-row"><a class="btn" href="plan.html#form">Start my trip plan</a><a class="quiet-link" href="plan.html#sample">See a sample day first</a></div>
+    <p>Nothing to pay until you're happy to go ahead.</p>
+    <div class="btn-row"><a class="btn" href="plan.html#form">Start my trip plan</a><a class="btn ghost" href="plan.html#prices">See all prices</a></div>
   </div>
 </section>
 </main>
-<div id="site-foot" data-cta="#chooser" data-cta-label="Find where to start"></div>
+<div id="site-foot" data-cta="plan.html#form" data-cta-label="Start my trip plan"></div>
 </body>
 </html>

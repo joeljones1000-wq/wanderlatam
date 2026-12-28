@@ -24,12 +24,12 @@ var ctaHref = (footEl && footEl.getAttribute("data-cta")) || "plan.html#form";
 var ctaLabel = (footEl && footEl.getAttribute("data-cta-label")) || "Start my trip plan";
 var links = [
 ["plan.html", "Trip plans"],
-["route.html", "Free route"],
-["check.html", "Route checker"],
 ["birding.html", "Birding trips"],
+["explore.html", "Map"],
+["check.html", "Route checker"],
+["route.html", "Free route"],
 ["guides.html", "Guides"],
-["about.html", "About"],
-["faq.html", "FAQ"]
+["about.html", "About"]
 ];
 var navItems = links.map(function (l) {
 var cur = l[0] === page ? ' aria-current="page"' : "";
@@ -56,9 +56,9 @@ footSlot.outerHTML =
 "<div><h2>Wander Latam</h2><p>Trip plans and guides for people who only get one shot at this trip. " +
 'Questions? Send them through the <a href="plan.html#form">trip form</a> and I\'ll reply within 48 hours.' + (CONTACT_EMAIL ? ' Or email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>." : "") + "</p></div>" +
 '<div><h2>Plan</h2><ul><li><a href="plan.html">Trip plans</a></li><li><a href="birding.html">Birding trips</a></li>' +
-'<li><a href="route.html">Free 10-day route</a></li><li><a href="check.html">Route checker</a></li><li><a href="guides.html">Guides</a></li></ul></div>' +
+'<li><a href="explore.html">Map and best months</a></li><li><a href="route.html">Free 10-day route</a></li><li><a href="check.html">Route checker</a></li><li><a href="guides.html">Guides</a></li></ul></div>' +
 '<div><h2>The small print</h2><ul><li><a href="refunds.html">Refund policy</a></li><li><a href="terms.html">Terms</a></li>' +
-'<li><a href="privacy.html">Privacy</a></li></ul></div></div>' +
+'<li><a href="privacy.html">Privacy</a></li><li><a href="faq.html">FAQ</a></li><li><a href="photos.html">Photo credits</a></li></ul></div></div>' +
 '<p class="small">I plan and recommend. You book everything yourself, direct with the hotels and tour companies. ' +
 "Prices and opening times change, so always check before you book.</p></div></footer>" +
 (noSticky ? "" : '<a class="btn sticky-cta" href="' + ctaHref + '">' + ctaLabel + "</a>");
