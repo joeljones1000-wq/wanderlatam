@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com" >
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261228e">
-<script src="assets/app.js?v=20261228e" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=20261228g">
+<script src="assets/app.js?v=20261228g" defer></script>
 
 </head>
 <body>
@@ -34,7 +34,8 @@
   <div class="wrap">
     <h1>Your Costa Rica trip, planned day by day around you.</h1>
     <p class="lead">Tell me your dates, your budget and what you're dreaming of. You get a full plan with every booking link and the order to book things in, so you can book it all yourself without second-guessing.</p>
-    <div class="btn-row"><a class="btn" href="#form">Start my trip plan</a><a class="quiet-link" href="#sample">See a sample day</a></div>
+    <div class="btn-row"><a class="btn" href="#form">Start my trip plan</a><a class="quiet-link" href="sample-plan.html">See a full sample plan</a></div>
+    <p class="under-cta">My first thoughts are free, within 48 hours. Nothing to pay until you're happy to go ahead.</p>
   </div>
 </section>
 
@@ -92,10 +93,10 @@
     <label class="currency-pick">Show prices in <select data-currency aria-label="Currency"><option value="USD">USD</option><option value="CAD">CAD</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="AUD">AUD</option></select></label><p class="price-note" data-currency-note="USD" hidden>Prices are in US dollars. Other currencies are shown as a guide, and your card converts it.</p>
     <table class="price-table">
       <tbody>
-        <tr><th>Itinerary check<span class="sub">You've got a plan already. I check it, fix what's off, and flag what to book</span></th><td class="amt" data-usd="59">$59</td></tr>
-        <tr><th>Trip plan, up to 7 nights<span class="sub">Short trips and add-ons</span></th><td class="amt" data-usd="169">$169</td></tr>
-        <tr class="pick"><th>Trip plan, 8 to 14 nights<span class="sub">What most first trips need</span></th><td class="amt" data-usd="209">$209</td></tr>
-        <tr><th>Trip plan, 15 nights or more<span class="sub">Long trips and two-coast routes</span></th><td class="amt" data-usd="259">$259</td></tr>
+        <tr><th>Itinerary check<span class="sub">You've got a plan already. I check it, fix what's off, and flag what to book</span></th><td class="amt" data-usd="59">$59</td><td class="go"><a href="#form" data-pick="check" data-len="" aria-label="Choose this plan, $59">Choose</a></td></tr>
+        <tr><th>Trip plan, up to 7 nights<span class="sub">Short trips and add-ons</span></th><td class="amt" data-usd="169">$169</td><td class="go"><a href="#form" data-pick="trip" data-len="7" aria-label="Choose this plan, $169">Choose</a></td></tr>
+        <tr class="pick"><th>Trip plan, 8 to 14 nights<span class="sub">What most first trips need</span></th><td class="amt" data-usd="209">$209</td><td class="go"><a href="#form" data-pick="trip" data-len="14" aria-label="Choose this plan, $209">Choose</a></td></tr>
+        <tr><th>Trip plan, 15 nights or more<span class="sub">Long trips and two-coast routes</span></th><td class="amt" data-usd="259">$259</td><td class="go"><a href="#form" data-pick="trip" data-len="15" aria-label="Choose this plan, $259">Choose</a></td></tr>
       </tbody>
     </table>
     <ul class="extras">
@@ -106,7 +107,7 @@
 
     <h2 style="margin-top:3rem">How paying works</h2>
     <ol class="steps">
-      <li><h3>Send your details</h3><p>The form takes about five minutes. Nothing to pay yet.</p></li>
+      <li><h3>Send your details</h3><p>The form takes a couple of minutes. Nothing to pay yet.</p></li>
       <li><h3>Lock in your plan</h3><p>Your deposit of <span data-usd="49">$49</span>, taken off your total, reserves your planning slot. Then I start on your draft.</p></li>
       <li><h3>Get your draft</h3><p>Your route, where you're staying, drive times and your first days in full.</p></li>
       <li><h3>Ask for changes</h3><p>Tell me what to change and I'll rework it. Your plan includes one full round of changes.</p></li>
@@ -136,14 +137,15 @@
         <p><span class="tag">Tomorrow:</span> Monteverde. It's about 3 to 4 hours round Lake Arenal by road, or a jeep, boat and jeep transfer that saves about an hour. Either way, leave after breakfast so you arrive in daylight.</p>
       </div>
     </article>
+    <div class="btn-row"><a class="btn secondary" href="sample-plan.html">See the full 10-day sample plan</a></div>
     <p class="price-note" style="margin-top:1rem">In your real plan, every hotel, tour and ticket comes with its booking link. Opening times change, so your plan reminds you to check before you go.</p>
   </div>
 </section>
 
 <section id="form">
   <div class="wrap">
-    <h2>Tell me about your trip</h2>
-    <p>About five minutes. I'll reply within 48 hours with my first thoughts. Nothing to pay until you're happy to go ahead.</p>
+    <h2>Tell me about your trip, and get my first thoughts free</h2>
+    <p class="form-lead">A couple of minutes, mostly taps. I read every one myself and email you my first thoughts within 48 hours, free. If you'd like to go ahead, great. If not, no hard feelings.</p>
     
 <form id="trip-form" class="trip-form" novalidate>
   <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -170,7 +172,8 @@
     <div class="field"><label for="email_8d27">Email</label><input id="email_8d27" name="email_8d27" type="email" placeholder="This is where your plan comes" autocomplete="email" required data-label="Email"></div>
     <label class="choice"><input type="checkbox" name="subscribe_e63a"><span>Send me the odd Costa Rica tip by email too. Unsubscribe any time.</span></label>
     <div class="quote" data-quote hidden></div>
-    <div class="form-nav"><button class="btn secondary" data-back type="button">Back</button><button class="btn" type="submit">Send my trip details</button></div>
+    <div class="form-nav"><button class="btn secondary" data-back type="button">Back</button><button class="btn" type="submit">Get my free first thoughts</button></div>
+    <p class="under-cta">No payment now, and no obligation. If you do go ahead and the draft isn't right for you, your deposit comes back.</p>
   </div>
   <p class="form-error" role="alert"></p>
 </form>

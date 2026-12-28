@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://static.wixstatic.com" >
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261228e">
-<script src="assets/app.js?v=20261228e" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=20261228g">
+<script src="assets/app.js?v=20261228g" defer></script>
 
 </head>
 <body class="birding">
@@ -36,6 +36,7 @@
     <h1>You don't get ten days in Costa Rica. You get ten mornings.</h1>
     <p class="lead">The birds are busiest from first light until about nine. A birding trip that spends those hours in the car comes home missing birds it should have had. I plan yours around the mornings: the right elevations, in the right order, from the right lodges.</p>
     <div class="btn-row"><a class="btn" href="#form">Plan my birding trip</a><a class="quiet-link" href="#day">See a sample birding day</a></div>
+    <p class="under-cta">My first thoughts are free, within 48 hours. Nothing to pay until you're happy to go ahead.</p>
     <p class="trust-line">From the person behind a Costa Rica birding group of over 2,000 birders on Facebook.</p>
     <p class="finder-plug"><b>Free:</b> tick the birds you want and see where to find them. <a href="birds.html">Try the target bird finder</a></p>
   </div>
@@ -109,10 +110,10 @@
     <label class="currency-pick">Show prices in <select data-currency aria-label="Currency"><option value="USD">USD</option><option value="CAD">CAD</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="AUD">AUD</option></select></label><p class="price-note" data-currency-note="USD" hidden>Prices are in US dollars. Other currencies are shown as a guide, and your card converts it.</p>
     <table class="price-table">
       <tbody>
-        <tr><th>Birding plan, up to 7 nights</th><td class="amt" data-usd="229">$229</td></tr>
-        <tr class="pick"><th>Birding plan, 8 to 14 nights<span class="sub">What most birding trips need</span></th><td class="amt" data-usd="269">$269</td></tr>
-        <tr><th>Birding plan, 15 nights or more</th><td class="amt" data-usd="319">$319</td></tr>
-        <tr><th>Check of a birding route you've made<span class="sub">I go through it and fix what's off</span></th><td class="amt" data-usd="59">$59</td></tr>
+        <tr><th>Birding plan, up to 7 nights</th><td class="amt" data-usd="229">$229</td><td class="go"><a href="#form" data-pick="birding" data-len="7" aria-label="Choose this plan, $229">Choose</a></td></tr>
+        <tr class="pick"><th>Birding plan, 8 to 14 nights<span class="sub">What most birding trips need</span></th><td class="amt" data-usd="269">$269</td><td class="go"><a href="#form" data-pick="birding" data-len="14" aria-label="Choose this plan, $269">Choose</a></td></tr>
+        <tr><th>Birding plan, 15 nights or more</th><td class="amt" data-usd="319">$319</td><td class="go"><a href="#form" data-pick="birding" data-len="15" aria-label="Choose this plan, $319">Choose</a></td></tr>
+        <tr><th>Check of a birding route you've made<span class="sub">I go through it and fix what's off</span></th><td class="amt" data-usd="59">$59</td><td class="go"><a href="#form" data-pick="check" data-len="" aria-label="Choose this plan, $59">Choose</a></td></tr>
       </tbody>
     </table>
     <p>Your deposit of <span data-usd="49">$49</span> locks in your plan and comes off the total. The balance is due when you're happy with the draft, and your deposit comes back if it isn't right for you. Pay in full upfront and save 10%.</p>
@@ -138,8 +139,8 @@
 
 <section class="band-mist" id="form">
   <div class="wrap">
-    <h2>Tell me about your birding trip</h2>
-    <p>About five minutes. I'll reply within 48 hours with my first thoughts. Nothing to pay until you're happy to go ahead.</p>
+    <h2>Tell me about your birding trip, and get my first thoughts free</h2>
+    <p class="form-lead">A couple of minutes, mostly taps. I read every one myself and email you my first thoughts within 48 hours, free. If you'd like to go ahead, great. If not, no hard feelings.</p>
     
 <form id="trip-form" class="trip-form" novalidate>
   <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -166,7 +167,8 @@
     <div class="field"><label for="email_8d27">Email</label><input id="email_8d27" name="email_8d27" type="email" placeholder="This is where your plan comes" autocomplete="email" required data-label="Email"></div>
     <label class="choice"><input type="checkbox" name="subscribe_e63a"><span>Send me the odd Costa Rica tip by email too. Unsubscribe any time.</span></label>
     <div class="quote" data-quote hidden></div>
-    <div class="form-nav"><button class="btn secondary" data-back type="button">Back</button><button class="btn" type="submit">Send my trip details</button></div>
+    <div class="form-nav"><button class="btn secondary" data-back type="button">Back</button><button class="btn" type="submit">Get my free first thoughts</button></div>
+    <p class="under-cta">No payment now, and no obligation. If you do go ahead and the draft isn't right for you, your deposit comes back.</p>
   </div>
   <p class="form-error" role="alert"></p>
 </form>

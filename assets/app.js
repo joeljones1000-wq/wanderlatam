@@ -56,7 +56,7 @@ footSlot.outerHTML =
 "<div><h2>Wander Latam</h2><p>Trip plans and guides for people who only get one shot at this trip. " +
 'Questions? Send them through the <a href="plan.html#form">trip form</a> and I\'ll reply within 48 hours.' + (CONTACT_EMAIL ? ' Or email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>." : "") + "</p></div>" +
 '<div><h2>Plan</h2><ul><li><a href="plan.html">Trip plans</a></li><li><a href="birding.html">Birding trips</a></li>' +
-'<li><a href="explore.html">Map and best months</a></li><li><a href="route.html">Free 10-day route</a></li><li><a href="check.html">Route checker</a></li><li><a href="guides.html">Guides</a></li></ul></div>' +
+'<li><a href="explore.html">Map and best months</a></li><li><a href="sample-plan.html">Sample plan</a></li><li><a href="route.html">Free 10-day route</a></li><li><a href="check.html">Route checker</a></li><li><a href="guides.html">Guides</a></li></ul></div>' +
 '<div><h2>The small print</h2><ul><li><a href="refunds.html">Refund policy</a></li><li><a href="terms.html">Terms</a></li>' +
 '<li><a href="privacy.html">Privacy</a></li><li><a href="faq.html">FAQ</a></li><li><a href="photos.html">Photo credits</a></li></ul></div></div>' +
 '<p class="small">I plan and recommend. You book everything yourself, direct with the hotels and tour companies. ' +
@@ -74,7 +74,11 @@ toggle.textContent = open ? "Close" : "Menu";
 }
 var sticky = document.querySelector(".sticky-cta");
 if (sticky) {
-var onScroll = function () { sticky.classList.toggle("show", window.scrollY > 520); };
+var onScroll = function () {
+var f = document.getElementById("form"), r = f && f.getBoundingClientRect();
+var atForm = r && r.top < window.innerHeight && r.bottom > 0;
+sticky.classList.toggle("show", window.scrollY > 520 && !atForm);
+};
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 }
@@ -184,6 +188,99 @@ var lenWant = lenMap[params.get("len")];
 if (lenWant) form.querySelector('[name="trip_length_9b3f"]').value = lenWant;
 var noteWant = params.get("note");
 if (noteWant) form.querySelector('[name="perfect_trip_b2d4"]').value = noteWant.slice(0, 900) + "\n\n";
+var whenWant = params.get("when");
+if (whenWant) form.querySelector('[name="travel_dates_d4e2"]').value = whenWant.slice(0, 40);
+if (noteWant) {
+var got = document.createElement("p");
+got.className = "got-route";
+got.textContent = "I've got your route. It's saved in the form, so there's no need to type it again.";
+form.insertBefore(got, form.firstChild);
+}
+/* Keep answers if someone wanders off and comes back in the same tab. Name and email are never kept. */
+var DRAFT = "nwd-draft-" + page;
+var KEEP = ["plan_type_c1a7", "travel_dates_d4e2", "trip_length_9b3f", "travellers_5a81", "budget_pp_2c6d", "pace_7e90", "perfect_trip_b2d4"];
+try {
+var saved = JSON.parse(window.sessionStorage.getItem(DRAFT) || "{}");
+KEEP.forEach(function (n) {
+if (!saved[n]) return;
+var els = form.querySelectorAll('[name="' + n + '"]');
+if (els[0].type === "radio") {
+if (preset && n === "plan_type_c1a7") return;
+for (var i = 0; i < els.length; i++) els[i].checked = els[i].value === saved[n];
+} else if (!els[0].value) els[0].value = saved[n];
+});
+} catch (e) { /* private mode */ }
+function saveDraft() {
+var d = {};
+KEEP.forEach(function (n) { d[n] = value(n); });
+try { window.sessionStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) { /* private mode */ }
+}
+form.addEventListener("input", saveDraft);
+form.addEventListener("change", saveDraft);
+/* Tap to answer */
+var bird = page === "birding.html";
+var CHIPS = {
+travel_dates_d4e2: ["Not booked yet"].concat(nextMonths()),
+travellers_5a81: bird ? ["Just me", "2 of us, both birders", "2 of us, one birder", "A small group"] : ["Just me", "2 adults", "Family with kids", "A group of friends"],
+perfect_trip_b2d4: bird ? ["Resplendent Quetzal", "Hummingbirds", "Toucans", "Macaws", "Three-wattled Bellbird", "Photography", "A non-birding partner", "Easy walking only"] : ["Wildlife", "Beaches", "Volcano and hot springs", "Waterfalls", "Good food", "A bit of adventure", "Short drives", "Not driving ourselves", "Honeymoon", "Kid-friendly"]
+};
+function nextMonths() {
+var out = [], d = new Date();
+d.setDate(1);
+for (var i = 0; i < 6; i++) {
+d.setMonth(d.getMonth() + 1);
+out.push(d.toLocaleDateString("en-GB", { month: "long", year: "numeric" }));
+}
+return out;
+}
+Object.keys(CHIPS).forEach(function (n) {
+var el = form.querySelector('[name="' + n + '"]');
+var multi = el.tagName === "TEXTAREA";
+var box = document.createElement("div");
+box.className = "chips";
+box.setAttribute("role", "group");
+box.setAttribute("aria-label", multi ? "Tap any that fit" : "Tap to answer");
+CHIPS[n].forEach(function (t) {
+var b = document.createElement("button");
+b.type = "button";
+b.textContent = t;
+box.appendChild(b);
+});
+function parts() { return el.value.split(/[,\n]+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+function mark() {
+var on = multi ? parts() : [el.value.trim()];
+box.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", on.indexOf(b.textContent) > -1 ? "true" : "false"); });
+}
+box.addEventListener("click", function (ev) {
+var b = ev.target.closest("button");
+if (!b) return;
+var t = b.textContent;
+if (!multi) el.value = el.value.trim() === t ? "" : t;
+else if (b.getAttribute("aria-pressed") === "true") {
+el.value = el.value.split("\n").map(function (l) {
+return l.split(",").map(function (x) { return x.trim() === t ? null : x; }).filter(function (x) { return x !== null; }).join(",").trim();
+}).join("\n");
+} else el.value = el.value + (!el.value || /\n$/.test(el.value) ? "" : ", ") + t;
+mark();
+saveDraft();
+});
+el.addEventListener("input", mark);
+el.parentNode.insertBefore(box, el);
+mark();
+});
+/* Price rows fill in the form */
+document.addEventListener("click", function (ev) {
+var a = ev.target.closest("[data-pick]");
+if (!a) return;
+var want = a.getAttribute("data-pick"), len = lenMap[a.getAttribute("data-len")];
+form.querySelectorAll('input[name="plan_type_c1a7"]').forEach(function (r) {
+r.checked = want === "check" ? r.value.indexOf("check") > -1 : want === "birding" ? r.value.indexOf("birding") > -1 : r.value.indexOf("full trip") > -1;
+});
+if (len) form.querySelector('[name="trip_length_9b3f"]').value = len;
+showStep(0);
+renderQuote();
+saveDraft();
+});
 function showStep(i) {
 for (var s = 0; s < steps.length; s++) steps[s].hidden = s !== i;
 for (var b = 0; b < bars.length; b++) bars[b].className = b <= i ? "done" : "";
@@ -316,6 +413,7 @@ body: JSON.stringify({ submission: { formId: FORM_ID, submissions: answers } })
 })
 .then(function (r) { if (!r.ok) throw new Error("submit"); return r.json(); })
 .then(function () {
+try { window.sessionStorage.removeItem(DRAFT); } catch (e) { /* private mode */ }
 var name = answers.first_name_4f1c ? ", " + answers.first_name_4f1c : "";
 var q = getQuote();
 var next = q && q.check ?
@@ -338,7 +436,7 @@ pay +
 })
 .catch(function () {
 button.disabled = false;
-button.textContent = "Send my trip details";
+button.textContent = "Get my free first thoughts";
 errorBox.textContent = "Your details didn't send. Please press Send again in a moment. Nothing you typed has been lost.";
 });
 });
