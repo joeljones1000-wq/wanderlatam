@@ -1,12 +1,30 @@
 (function () {
 "use strict";
+/* LAUNCH SETTINGS
+   CONTACT_EMAIL: shown in the footer once it is filled in.
+   PAYMENTS_ON: set to true only after a test payment has gone through on Wix.
+   Until then, people send the form and get their payment link by email. */
+var CONTACT_EMAIL = "";
+var PAYMENTS_ON = false;
+var PAY_BASE = "https://wanderlatam.wixsite.com/wander-latam-3/_paylink/";
+var PAY = {
+deposit: "Iu3ch7VzVAVa",
+full: {
+"Trip plan, up to 7 nights": "O5gNHlzNuGiT",
+"Trip plan, 8 to 14 nights": "aVek8KI7FDAl",
+"Trip plan, 15 nights or more": "5cpjfT-rY33r",
+"Birding plan, up to 7 nights": "Fl9c2SyOOvEh",
+"Birding plan, 8 to 14 nights": "HROyarv1UoKL",
+"Birding plan, 15 nights or more": "pXgNvvGJHpiM"
+}
+};
 var page = (window.location.pathname.split("/").pop() || "index.html");
 var footEl = document.getElementById("site-foot");
 var ctaHref = (footEl && footEl.getAttribute("data-cta")) || "plan.html#form";
 var ctaLabel = (footEl && footEl.getAttribute("data-cta-label")) || "Start my trip plan";
 var links = [
 ["plan.html", "Trip plans"],
-["route.html", "Free 10-day route"],
+["route.html", "Free route"],
 ["check.html", "Route checker"],
 ["birding.html", "Birding trips"],
 ["guides.html", "Guides"],
@@ -36,7 +54,7 @@ if (noSticky) document.body.classList.add("no-sticky");
 footSlot.outerHTML =
 '<footer class="site-foot"><div class="wrap"><div class="foot-grid">' +
 "<div><h2>Wander Latam</h2><p>Trip plans and guides for people who only get one shot at this trip. " +
-'Questions? Send them through the <a href="plan.html#form">trip form</a> and I\'ll reply within 48 hours.</p></div>' +
+'Questions? Send them through the <a href="plan.html#form">trip form</a> and I\'ll reply within 48 hours.' + (CONTACT_EMAIL ? ' Or email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>." : "") + "</p></div>" +
 '<div><h2>Plan</h2><ul><li><a href="plan.html">Trip plans</a></li><li><a href="birding.html">Birding trips</a></li>' +
 '<li><a href="route.html">Free 10-day route</a></li><li><a href="check.html">Route checker</a></li><li><a href="guides.html">Guides</a></li></ul></div>' +
 '<div><h2>The small print</h2><ul><li><a href="refunds.html">Refund policy</a></li><li><a href="terms.html">Terms</a></li>' +
@@ -221,7 +239,6 @@ if (el.type === "checkbox") return el.checked;
 return el.value.trim();
 }
 var DEPOSIT = 49;
-var DEPOSIT_URL = "";
 var BANDS = { "Up to 7 nights": 169, "8 to 14 nights": 209, "15 nights or more": 259 };
 function both(usd) {
 var local = current === "USD" ? "" : " (" + format(usd, "USD") + ")";
@@ -304,8 +321,12 @@ var q = getQuote();
 var next = q && q.check ?
 "<p>I'll read through your plan properly and email you within 48 hours to confirm I can help, with a secure link to pay.</p>" :
 "<p>I'll read through your trip properly and email you within 48 hours with my first thoughts and a secure link to pay your deposit. That locks in your plan and I start on your draft.</p>";
-var pay = DEPOSIT_URL && q && !q.check ?
-'<div class="btn-row"><a class="btn" href="' + DEPOSIT_URL + '">Lock in my plan now</a></div>' : "";
+var canPay = PAYMENTS_ON && q && !q.check;
+if (canPay) next = "<p>Pay your deposit now and your slot's reserved. Rather wait? I'll email you within 48 hours with my first thoughts and a link to pay.</p>";
+var fullCode = canPay && q.total !== null ? PAY.full[q.label] : "";
+var pay = canPay ?
+'<div class="btn-row"><a class="btn" href="' + PAY_BASE + PAY.deposit + '">Pay my $' + DEPOSIT + " deposit</a>" +
+(fullCode ? '<a class="quiet-link" href="' + PAY_BASE + fullCode + '">Or pay in full, $' + Math.round(q.total * 0.9) + "</a>" : "") + "</div>" : "";
 form.innerHTML =
 '<div class="form-done" role="status">' +
 "<h3>Got it" + name.replace(/[<>&"]/g, "") + ". Thank you.</h3>" +

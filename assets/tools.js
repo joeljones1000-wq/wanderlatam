@@ -117,7 +117,7 @@ var primary, alt;
 if (bird) {
 primary = '<p>A birding plan does the rest for you: the route through the elevations, lodges, guides and target birds. For your trip it\'s ' + amount + '. A deposit of ' + price(49) + ' gets it started.</p>' +
 '<div class="btn-row"><a class="btn" href="' + planLink("birding") + '">Plan my birding trip</a></div>';
-alt = 'Rather plan it yourself? <a href="birding-guide.html">The Birding Trip Plan guide</a> is ' + gbpPrice(16.99) + ".";
+alt = 'Rather plan it yourself? <a href="birding-guide.html">The Complete Birding Guide + Trip Plan</a> is ' + gbpPrice(12.99) + ".";
 } else if (s === "dream") {
 primary = "<p>Start with my free 10-day route. It's the one I'd give a friend, with the drive times and the reasons behind it. When you've got dates, I can build the real thing around you for " + amount + ".</p>" +
 '<div class="btn-row"><a class="btn" href="route.html">See the free route</a><a class="quiet-link" href="' + planLink("trip") + '">Or plan it with me</a></div>';
@@ -631,7 +631,7 @@ if (ids.indexOf("bellbird") > -1) seasonBits.push("bellbirds at Monteverde are e
 var seasonal = seasonBits.length > 0;
 fout.hidden = false;
 fout.innerHTML =
-'<div class="verdict v-good"><div class="score"><b>' + route.s.length + '</b><span>&nbsp;' + (route.s.length === 1 ? "stop" : "stops") + '</span></div><div><p class="verdict-title">Your ' + ids.length + (ids.length === 1 ? " bird needs " : " birds need ") + route.s.length + (route.s.length === 1 ? " stop." : " stops.") + "</p><p>About " + nights + " nights, flying in and out of " + P[ap] + ", with roughly " + fmtH(route.h) + " of driving between them.</p></div></div>" +
+'<div class="verdict v-good"><div class="score"><b>' + route.s.length + '</b><span>&nbsp;' + (route.s.length === 1 ? "stop" : "stops") + '</span></div><div><p class="verdict-title">Your ' + ids.length + (ids.length === 1 ? " bird needs " : " birds need ") + route.s.length + (route.s.length === 1 ? " stop." : " stops.") + "</p><p>About " + nights + " nights, flying in and out of " + P[ap] + ", with roughly " + fmtH(route.h) + " of driving in all, airport included.</p></div></div>" +
 (seasonal ? '<p class="bird-season">Timing matters: ' + seasonBits.join(", and ") + ".</p>" : "") +
 '<ol class="bird-stops">' + cards + "</ol>" +
 '<div class="btn-row"><a class="btn secondary" href="check.html?' + "r=" + r + '&for=birding">See it as a route, with drive times</a><button type="button" class="btn secondary" data-fshare>Share my bird list</button><span class="share-msg" aria-live="polite"></span></div>' +

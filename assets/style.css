@@ -829,3 +829,22 @@ body.birding .choice span,body.birding .field input,body.birding .field select,b
 body.no-sticky{padding-bottom:0}
 .trip-form{scroll-margin-top:5rem}
 .subnav .wrap{flex-wrap:wrap;white-space:normal;gap:0.35rem 1.1rem;padding:0.55rem 0}
+
+/* Launch audit: tidy desktop menu, bigger tap targets */
+@media (min-width: 900px) and (max-width: 1149px) {
+  .nav-toggle { display: inline-block; }
+  .site-nav { display: none; }
+  .site-nav.open { display: block; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--line); padding: 0.5rem 1.25rem 1.25rem; }
+  .site-nav ul { display: block; }
+  .site-nav a { padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  .site-nav a.nav-cta { display: inline-block; border: 0; margin-top: 0.8rem; }
+}
+@media (min-width: 1150px) {
+  .site-nav ul { gap: 1.2rem; }
+  .site-nav a, .brand { white-space: nowrap; }
+}
+.stop-move { width: 2.75rem; height: 2.75rem; }
+.stop-x, .chooser-back { min-height: 2.75rem; }
+.door p b { color: var(--canopy); white-space: nowrap; }
+.cover.bird { border-radius: 10px; border: 0; padding: 1.2rem; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+.ticks + h3 { margin-top: 2.2rem; }
