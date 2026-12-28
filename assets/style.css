@@ -995,9 +995,9 @@ body.no-sticky{padding-bottom:0}
   .pin-dot { r: 18px; } .pin.on .pin-dot { r: 22px; } .pin-hit { r: 34px; }
   .pin:not(.on):is([data-c="SAM"], [data-c="COC"], [data-c="RIN"], [data-c="BIJ"], [data-c="SAR"], [data-c="SGD"], [data-c="JAC"]) text { display: none; }
 }
-.page-head.has-shot + section { padding-top: 3rem; }
+.page-head.has-shot + section { padding-top: 3rem !important; }
 .path-tag, .subnav-label { text-transform: none; letter-spacing: 0; font-size: 1rem; }
-.photo-cover img { object-position: 22% 30%; }
+.photo-cover img { object-position: 6% 50%; }
 .has-shot.side .cover-img { object-position: 50% 12%; }
 @media (min-width: 900px) {
   .has-shot.side .cover-img { left: 34%; width: 66%; }
