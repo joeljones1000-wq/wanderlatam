@@ -1038,3 +1038,4 @@ body.no-sticky{padding-bottom:0}
 .sp-day .timeline li { grid-template-columns: 6rem 1fr; }
 @media (max-width: 559px) { .form-nav { flex-wrap: wrap-reverse; } .form-nav .btn:not(.secondary) { flex: 1 1 100%; text-align: center; justify-content: center; } }
 @media print { h2 { break-after: avoid; } }
+#form { scroll-margin-top: 1rem; }

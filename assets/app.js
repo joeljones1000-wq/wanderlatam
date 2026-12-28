@@ -442,4 +442,7 @@ errorBox.textContent = "Your details didn't send. Please press Send again in a m
 });
 showStep(0);
 renderQuote();
+if (window.location.hash === "#form") window.addEventListener("load", function () {
+if (stepIndex === 0) document.getElementById("form").scrollIntoView({ behavior: "instant" });
+});
 })();
