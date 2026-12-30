@@ -2,10 +2,10 @@
 "use strict";
 /* LAUNCH SETTINGS
    CONTACT_EMAIL: shown in the footer once it is filled in.
-   PAYMENTS_ON: set to true only after a test payment has gone through on Wix.
-   Until then, people send the form and get their payment link by email. */
+   PAYMENTS_ON: true shows the pay buttons after someone sends the form.
+   Set to false and people get their payment link by email instead. */
 var CONTACT_EMAIL = "";
-var PAYMENTS_ON = false;
+var PAYMENTS_ON = true;
 var PAY_BASE = "https://wanderlatam.wixsite.com/wander-latam-3/_paylink/";
 var PAY = {
 deposit: "Iu3ch7VzVAVa",
@@ -60,7 +60,9 @@ footSlot.outerHTML =
 '<div><h2>The small print</h2><ul><li><a href="refunds.html">Refund policy</a></li><li><a href="terms.html">Terms</a></li>' +
 '<li><a href="privacy.html">Privacy</a></li><li><a href="faq.html">FAQ</a></li><li><a href="photos.html">Photo credits</a></li></ul></div></div>' +
 '<p class="small">I plan and recommend. You book everything yourself, direct with the hotels and tour companies. ' +
-"Prices and opening times change, so always check before you book.</p></div></footer>" +
+"Prices and opening times change, so always check before you book.</p>" +
+'<p class="small foot-currency"><label class="currency-pick">Show prices in <select data-currency aria-label="Currency"></select></label> ' +
+'<a href="https://www.exchangerate-api.com" rel="noopener">Rates by Exchange Rate API</a></p></div></footer>' +
 (noSticky ? "" : '<a class="btn sticky-cta" href="' + ctaHref + '">' + ctaLabel + "</a>");
 }
 var toggle = document.querySelector(".nav-toggle");
@@ -82,52 +84,111 @@ sticky.classList.toggle("show", window.scrollY > 520 && !atForm);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 }
+/* CURRENCY
+   Picked from the visitor's time zone (where they are), then their browser's region.
+   No location lookup or permission is needed. A choice they make themselves always wins. */
 var FALLBACK_RATES = { GBP: 1, USD: 1.33, CAD: 1.84, EUR: 1.16, AUD: 2.03 };
-var SUPPORTED = ["USD", "CAD", "GBP", "EUR", "AUD"];
+var CURRENCIES = {
+USD: ["$", "US dollars"], CAD: ["C$", "Canadian dollars"], GBP: ["£", "British pounds"], EUR: ["€", "Euros"],
+AUD: ["A$", "Australian dollars"], NZD: ["NZ$", "New Zealand dollars"], CHF: ["CHF ", "Swiss francs"],
+SEK: ["SEK ", "Swedish kronor"], NOK: ["NOK ", "Norwegian kroner"], DKK: ["DKK ", "Danish kroner"],
+ISK: ["ISK ", "Icelandic kronur"], PLN: ["PLN ", "Polish zloty"], CZK: ["CZK ", "Czech koruna"],
+HUF: ["HUF ", "Hungarian forint"], RON: ["RON ", "Romanian lei"], ILS: ["\u20aa", "Israeli shekels"],
+ZAR: ["R", "South African rand"], AED: ["AED ", "UAE dirhams"], INR: ["\u20b9", "Indian rupees"],
+SGD: ["S$", "Singapore dollars"], HKD: ["HK$", "Hong Kong dollars"], JPY: ["\u00a5", "Japanese yen"],
+KRW: ["\u20a9", "South Korean won"], MXN: ["MX$", "Mexican pesos"], BRL: ["R$", "Brazilian reais"],
+COP: ["COP ", "Colombian pesos"], CLP: ["CLP ", "Chilean pesos"], PEN: ["S/ ", "Peruvian soles"]
+};
+var SUPPORTED = Object.keys(CURRENCIES);
+var ZONES = [
+["CAD", /^Canada\/|^America\/(St_Johns|Halifax|Glace_Bay|Moncton|Goose_Bay|Blanc-Sablon|Toronto|Montreal|Nipigon|Thunder_Bay|Iqaluit|Pangnirtung|Atikokan|Winnipeg|Rainy_River|Resolute|Rankin_Inlet|Regina|Swift_Current|Edmonton|Cambridge_Bay|Yellowknife|Inuvik|Vancouver|Creston|Dawson_Creek|Fort_Nelson|Whitehorse|Dawson)$/],
+["AUD", /^Australia\//],
+["NZD", /^Pacific\/(Auckland|Chatham)$/],
+["GBP", /^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/],
+["CHF", /^Europe\/(Zurich|Vaduz)$/],
+["SEK", /^Europe\/Stockholm$/],
+["NOK", /^Europe\/Oslo$/],
+["DKK", /^(Europe\/Copenhagen|Atlantic\/Faroe)$/],
+["ISK", /^Atlantic\/Reykjavik$/],
+["PLN", /^Europe\/Warsaw$/],
+["CZK", /^Europe\/Prague$/],
+["HUF", /^Europe\/Budapest$/],
+["RON", /^Europe\/Bucharest$/],
+["EUR", /^Europe\/|^Atlantic\/(Canary|Madeira|Azores)$|^Africa\/Ceuta$|^Asia\/(Nicosia|Famagusta)$/],
+["ILS", /^Asia\/(Jerusalem|Tel_Aviv)$/],
+["ZAR", /^Africa\/Johannesburg$/],
+["AED", /^Asia\/Dubai$/],
+["INR", /^Asia\/(Kolkata|Calcutta)$/],
+["SGD", /^Asia\/Singapore$/],
+["HKD", /^Asia\/Hong_Kong$/],
+["JPY", /^Asia\/Tokyo$/],
+["KRW", /^Asia\/Seoul$/],
+["MXN", /^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana)$/],
+["BRL", /^America\/(Noronha|Belem|Fortaleza|Recife|Araguaina|Maceio|Bahia|Sao_Paulo|Campo_Grande|Cuiaba|Santarem|Porto_Velho|Boa_Vista|Manaus|Eirunepe|Rio_Branco)$/],
+["COP", /^America\/Bogota$/],
+["CLP", /^America\/(Santiago|Coyhaique|Punta_Arenas)$|^Pacific\/Easter$/],
+["PEN", /^America\/Lima$/]
+];
+var REGIONS = { US: "USD", CA: "CAD", GB: "GBP", AU: "AUD", NZ: "NZD", IE: "EUR", DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR", NL: "EUR" };
+var RATE_KEY = "wl-rates";
 var rates = FALLBACK_RATES;
-function readPref() {
-try { return window.localStorage.getItem("nwd-currency"); } catch (e) { return null; }
+function readStore(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+function writeStore(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+function useRates(all) {
+if (!all || !(all.USD > 0) || all.GBP !== 1) return false;
+rates = {};
+SUPPORTED.forEach(function (c) { if (all[c] > 0) rates[c] = all[c]; });
+return true;
 }
-function savePref(c) {
-try { window.localStorage.setItem("nwd-currency", c); } catch (e) { /* private mode */ }
-}
+var ratesFresh = false;
+try {
+var kept = JSON.parse(readStore(RATE_KEY) || "null");
+if (kept && Date.now() - kept.t < 7 * 864e5 && useRates(kept.r)) ratesFresh = Date.now() - kept.t < 432e5;
+} catch (e) { /* bad copy, fetch again */ }
 function guessCurrency() {
-var saved = readPref();
-if (saved && SUPPORTED.indexOf(saved) > -1) return saved;
+var saved = readStore("nwd-currency");
+if (saved && CURRENCIES[saved]) return saved;
 var tz = "";
 try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { tz = ""; }
-var lang = (navigator.language || "").toUpperCase();
-var region = lang.split("-")[1] || "";
-if (region === "CA" || /Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal/.test(tz)) return "CAD";
-if (region === "AU" || tz.indexOf("Australia/") === 0) return "AUD";
-if (region === "GB" || tz === "Europe/London") return "GBP";
-if (tz.indexOf("Europe/") === 0) return "EUR";
+for (var z = 0; z < ZONES.length; z++) if (ZONES[z][1].test(tz)) return ZONES[z][0];
+if (!tz || /^(Etc\/|UTC|GMT)/.test(tz)) {
+var region = (navigator.language || "").toUpperCase().split("-").pop();
+return REGIONS[region] || "USD";
+}
 return "USD";
 }
-var current = guessCurrency();
+var wanted = guessCurrency();
+/* Until live rates arrive, a currency without a stored rate shows US dollars. */
+var current = rates[wanted] ? wanted : "USD";
+function money(value, code, pence) {
+return CURRENCIES[code][0] + value.toLocaleString("en-US", { minimumFractionDigits: pence ? 2 : 0, maximumFractionDigits: pence ? 2 : 0 });
+}
 function format(amount, base) {
 base = base || "USD";
-var same = current === base;
-var value = same ? amount : amount / (rates[base] || 1) * (rates[current] || 1);
-var exact = same && amount % 1 !== 0;
-var opts = { style: "currency", currency: current, maximumFractionDigits: exact ? 2 : 0, minimumFractionDigits: exact ? 2 : 0 };
-var text;
-try { text = new Intl.NumberFormat("en", opts).format(exact ? value : Math.round(value)); }
-catch (e) { text = current + " " + Math.round(value); }
-if (current === "CAD") text = text.replace(/^CA\$/, "C$");
-if (current === "AUD") text = text.replace(/^A\$/, "A$");
-if (current === "USD") text = text.replace(/^US\$/, "$");
-return same ? text : "about " + text;
+if (current === base) return money(amount, base, amount % 1 !== 0);
+var value = amount / rates[base] * rates[current];
+var step = value >= 100000 ? 1000 : value >= 10000 ? 100 : value >= 1000 ? 10 : 1;
+return "about " + money(Math.round(value / step) * step, current, false);
 }
 var afterPrices = [];
 function renderPrices() {
-var els = document.querySelectorAll("[data-gbp]");
+[["data-gbp", "GBP"], ["data-usd", "USD"]].forEach(function (pair) {
+var els = document.querySelectorAll("[" + pair[0] + "]");
 for (var i = 0; i < els.length; i++) {
-els[i].textContent = format(parseFloat(els[i].getAttribute("data-gbp")), "GBP");
+var amount = parseFloat(els[i].getAttribute(pair[0]));
+els[i].textContent = format(amount, pair[1]);
+if (current !== pair[1] && (els[i].classList.contains("amt") || els[i].classList.contains("price-big"))) {
+var real = document.createElement("small");
+real.className = "real-price";
+real.textContent = "You pay " + (pair[1] === "USD" ? "US" : "") + money(amount, pair[1], amount % 1 !== 0);
+els[i].appendChild(real);
 }
-var usd = document.querySelectorAll("[data-usd]");
-for (var u = 0; u < usd.length; u++) {
-usd[u].textContent = format(parseFloat(usd[u].getAttribute("data-usd")), "USD");
+}
+});
+var rows = document.querySelectorAll("a[data-pick]");
+for (var r = 0; r < rows.length; r++) {
+var cell = rows[r].closest("tr") && rows[r].closest("tr").querySelector("[data-usd]");
+if (cell) rows[r].setAttribute("aria-label", "Choose this plan, " + format(parseFloat(cell.getAttribute("data-usd")), "USD"));
 }
 var notes = document.querySelectorAll("[data-currency-note]");
 for (var j = 0; j < notes.length; j++) {
@@ -139,27 +200,33 @@ for (var h = 0; h < afterPrices.length; h++) afterPrices[h]();
 }
 window.NWD = { format: function (a, b) { return format(a, b); }, refresh: function () { renderPrices(); } };
 var pickers = document.querySelectorAll("select[data-currency]");
+function fillPickers() {
+var html = SUPPORTED.filter(function (c) { return rates[c]; }).map(function (c) {
+return '<option value="' + c + '">' + CURRENCIES[c][1] + " (" + c + ")</option>";
+}).join("");
+for (var p = 0; p < pickers.length; p++) pickers[p].innerHTML = html;
+}
 for (var p = 0; p < pickers.length; p++) {
 pickers[p].addEventListener("change", function (ev) {
-current = ev.target.value;
-savePref(current);
+wanted = current = ev.target.value;
+writeStore("nwd-currency", current);
 renderPrices();
 });
 }
-if (document.querySelector("[data-gbp], [data-usd], #chooser, #checker")) {
+fillPickers();
 renderPrices();
-if (window.fetch) {
+if (!ratesFresh && window.fetch) {
 fetch("https://open.er-api.com/v6/latest/GBP")
 .then(function (r) { return r.ok ? r.json() : null; })
 .then(function (d) {
-if (d && d.rates && d.rates.USD) {
-rates = { GBP: 1 };
-SUPPORTED.forEach(function (c) { if (d.rates[c]) rates[c] = d.rates[c]; });
+if (d && useRates(d.rates)) {
+writeStore(RATE_KEY, JSON.stringify({ t: Date.now(), r: rates }));
+current = rates[wanted] ? wanted : "USD";
+fillPickers();
 renderPrices();
 }
 })
-.catch(function () { /* keep fallback rates */ });
-}
+.catch(function () { /* keep the rates we have */ });
 }
 var form = document.getElementById("trip-form");
 if (!form) return;
@@ -379,6 +446,20 @@ boxes[qb].hidden = !html;
 }
 form.addEventListener("change", renderQuote);
 afterPrices.push(renderQuote);
+var BUDGETS = { "Under $2,000": [2000], "$2,000 to $4,000": [2000, 4000], "$4,000 to $7,000": [4000, 7000], "Over $7,000": [7000] };
+function renderBudgets() {
+var opts = form.querySelectorAll('[name="budget_pp_2c6d"] option');
+for (var o = 0; o < opts.length; o++) {
+var v = opts[o].getAttribute("value"), nums = BUDGETS[v];
+if (!nums) continue;
+opts[o].textContent = current === "USD" ? v : v + " (about " + nums.map(function (n) {
+var v2 = n / rates.USD * rates[current], unit = Math.pow(10, Math.floor(Math.log(v2) / Math.LN10) - 1);
+return money(Math.round(v2 / unit) * unit, current, false);
+}).join(" to ") + ")";
+}
+}
+afterPrices.push(renderBudgets);
+renderBudgets();
 form.addEventListener("submit", function (ev) {
 ev.preventDefault();
 if (!stepValid(stepIndex)) return;
@@ -424,7 +505,7 @@ if (canPay) next = "<p>Pay your deposit now and your slot's reserved. Rather wai
 var fullCode = canPay && q.total !== null ? PAY.full[q.label] : "";
 var pay = canPay ?
 '<div class="btn-row"><a class="btn" href="' + PAY_BASE + PAY.deposit + '">Pay my $' + DEPOSIT + " deposit</a>" +
-(fullCode ? '<a class="quiet-link" href="' + PAY_BASE + fullCode + '">Or pay in full, $' + Math.round(q.total * 0.9) + "</a>" : "") + "</div>" : "";
+(fullCode ? '<a class="quiet-link" href="' + PAY_BASE + fullCode + '">Or pay in full, $' + Math.round(q.total * 0.9) + "</a>" : "") + "</div>" + (current === "USD" ? "" : '<p class="q-small">Checkout is in US dollars. The $' + DEPOSIT + " deposit is " + format(DEPOSIT, "USD") + ", and your bank converts it.</p>") : "";
 form.innerHTML =
 '<div class="form-done" role="status">' +
 "<h3>Got it" + name.replace(/[<>&"]/g, "") + ". Thank you.</h3>" +

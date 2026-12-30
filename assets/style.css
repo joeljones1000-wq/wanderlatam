@@ -1039,3 +1039,9 @@ body.no-sticky{padding-bottom:0}
 @media (max-width: 559px) { .form-nav { flex-wrap: wrap-reverse; } .form-nav .btn:not(.secondary) { flex: 1 1 100%; text-align: center; justify-content: center; } }
 @media print { h2 { break-after: avoid; } }
 #form { scroll-margin-top: 1rem; }
+
+.real-price{display:block;font-size:.85rem;font-weight:400;letter-spacing:0;opacity:.8}
+.foot-currency{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;margin-top:1rem}
+.foot-currency .currency-pick{margin:0;color:inherit}
+.currency-pick select{max-width:100%}
+@media (max-width:760px){.price-table td.amt{white-space:normal}body:not(.no-sticky) .site-foot{padding-bottom:6.5rem}}
