@@ -66,7 +66,7 @@ if ((el = t.closest(".gm-pin"))) { sel = el.getAttribute("data-id"); draw(); ret
 if (t.closest("[data-save]")) { var i = saved.indexOf(sel); if (i > -1) saved.splice(i, 1); else saved.push(sel); keep(); draw(); return; }
 if ((el = t.closest("[data-drop]"))) { saved.splice(saved.indexOf(el.getAttribute("data-drop")), 1); keep(); draw(); return; }
 if (t.closest("[data-share]")) {
-var url = "https://wanderlatam.com/gems.html?g=" + saved.join("."), said = list.querySelector("[data-said]");
+var url = "https://www.wanderlatam.com/gems.html?g=" + saved.join("."), said = list.querySelector("[data-said]");
 var no = function () { said.textContent = "Copy this: " + url; };
 if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { said.textContent = "Copied. Send it to whoever you're going with."; }, no); else no();
 }

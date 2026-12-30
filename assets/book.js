@@ -76,7 +76,7 @@ var tip = "For the park ticket site: make a free account first, and have everyon
 html += '<div class="callout"><h3>Before you buy park tickets</h3><p>' + tip + "</p></div>";
 lines.push(tip, "");
 }
-lines.push("Made with the free booking list at https://wanderlatam.com/book.html. Checked 30 December 2026, so confirm on the official sites.");
+lines.push("Made with the free booking list at https://www.wanderlatam.com/book.html. Checked 30 December 2026, so confirm on the official sites.");
 plain = lines.join("\n");
 out.innerHTML = '<div class="bk-out"><h2>Your booking list</h2>' + html +
 '<div class="btn-row bk-tools"><button type="button" class="btn" data-copy>Copy my list</button><button type="button" class="chooser-back" data-print>Print or save as PDF</button></div>' +

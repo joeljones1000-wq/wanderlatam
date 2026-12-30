@@ -624,7 +624,7 @@ run();
 }
 if (t.hasAttribute("data-print")) window.print();
 if (t.hasAttribute("data-share")) {
-var url = "https://wanderlatam.com" + location.pathname + "?" + encodeRoute();
+var url = "https://www.wanderlatam.com" + location.pathname + "?" + encodeRoute();
 var text = "My Costa Rica route scored " + out.getAttribute("data-score") + "/10 on the Wander Latam route checker. What would you change?";
 var msg = out.querySelector(".share-msg");
 if (navigator.share) {
