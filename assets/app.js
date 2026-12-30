@@ -50,7 +50,7 @@ var links = [
 ["birding.html", "Birding trips"],
 ["explore.html", "Map"],
 ["check.html", "Route checker"],
-["route.html", "Free route"],
+["gems.html", "Hidden gems"],
 ["guides.html", "Guides"],
 ["about.html", "About"]
 ];
@@ -79,8 +79,8 @@ footSlot.outerHTML =
 "<div><h2>Wander Latam</h2><p>Trip plans and guides for people who only get one shot at this trip. " +
 'Questions? Send them through the <a href="plan.html#form">trip form</a> and I\'ll reply within 48 hours.' + (CONTACT_EMAIL ? ' Or email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + "</a>." : "") + "</p></div>" +
 '<div><h2>Plan</h2><ul><li><a href="plan.html">Trip plans</a></li><li><a href="birding.html">Birding trips</a></li>' +
-'<li><a href="explore.html">Map and best months</a></li><li><a href="sample-plan.html">Sample plan</a></li><li><a href="route.html">Free 10-day route</a></li><li><a href="check.html">Route checker</a></li><li><a href="book.html">Booking list</a></li><li><a href="guides.html">Guides</a></li></ul></div>' +
-'<div><h2>The small print</h2><ul><li><a href="refunds.html">Refund policy</a></li><li><a href="terms.html">Terms</a></li>' +
+'<li><a href="explore.html">Map and best months</a></li><li><a href="sample-plan.html">Sample plan</a></li><li><a href="route.html">Free 10-day route</a></li><li><a href="check.html">Route checker</a></li><li><a href="book.html">Booking list</a></li><li><a href="gems.html">Hidden gems map</a></li><li><a href="kit.html">The trip kit</a></li><li><a href="guides.html">Guides</a></li></ul></div>' +
+'<div><h2>The small print</h2><ul><li><a href="how-i-choose.html">How I choose</a></li><li><a href="refunds.html">Refund policy</a></li><li><a href="terms.html">Terms</a></li>' +
 '<li><a href="privacy.html">Privacy</a></li><li><a href="faq.html">FAQ</a></li><li><a href="photos.html">Photo credits</a></li></ul></div></div>' +
 '<p class="small">I plan and recommend. You book everything yourself, direct with the hotels and tour companies. ' +
 "Prices and opening times change, so always check before you book.</p>" +

@@ -81,6 +81,7 @@ plain = lines.join("\n");
 out.innerHTML = '<div class="bk-out"><h2>Your booking list</h2>' + html +
 '<div class="btn-row bk-tools"><button type="button" class="btn" data-copy>Copy my list</button><button type="button" class="chooser-back" data-print>Print or save as PDF</button></div>' +
 '<p class="price-note" role="status" data-copied></p>' +
+'<div class="callout"><h3>That\'s the tickets. What about the rest?</h3><p>If you\'re planning it yourself, <a href="kit.html">the trip kit</a> gives you four routes, drive times and how to choose hotels. Rather hand it over? <a href="plan.html?plan=trip#form">Get my first thoughts free</a>.</p></div>' +
 '<p class="price-note">Checked 30 December 2026. Rules and closures change, so confirm on the official site before you pay.</p></div>';
 out.hidden = false;
 if (show) out.scrollIntoView({ behavior: "smooth", block: "start" });

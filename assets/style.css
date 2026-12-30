@@ -1066,3 +1066,32 @@ body.no-sticky{padding-bottom:0}
 #book-result{scroll-margin-top:6rem}
 @media print{.bk-tools{display:none!important}.band-mist{display:none!important}.bk-list li{break-inside:avoid}}
 .bk-out .callout h3{color:#fff}
+
+.gm-kinds{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.4rem}
+.gm-kinds button{font:700 1rem var(--display);color:var(--canopy);background:var(--mist);border:0;border-radius:8px;min-height:2.9rem;padding:0 .95rem;cursor:pointer}
+.gm-kinds button[aria-pressed="true"]{background:var(--canopy);color:#fff}
+.gm-pin{cursor:pointer}
+.gm-pin .pin-hit{fill:transparent}
+.gm-dot{fill:var(--toucan);stroke:var(--canopy);stroke-width:2.5}
+.gm-pin.in .gm-dot{fill:var(--canopy);stroke:var(--toucan)}
+.gm-pin.on .gm-dot{r:14px}
+.gm-pin.off{opacity:.18;pointer-events:none}
+.gm-panel h2{font-size:1.75rem;margin:0 0 .4rem}
+.gm-panel .bk-warn{margin-bottom:1rem}
+.ex-trip h2{color:#fff;font-size:1.5rem;margin:0 0 .4rem}
+.ex-trip .btn{white-space:nowrap}
+.gm-share{font:600 1rem var(--display);color:#fff;background:none;border:0;text-decoration:underline;min-height:2.8rem;cursor:pointer}
+
+/* trip kit */
+.kit-cover { width: 100%; max-width: 19rem; height: auto; box-shadow: 0 18px 40px rgba(18,61,46,0.28); justify-self: center; }
+.kit-pages { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.8rem; }
+.kit-pages figure { margin: 0; scroll-snap-align: start; } .kit-pages img { width: 100%; height: auto; border: 1px solid var(--line); display: block; }
+.kit-pages figcaption { margin-top: 0.6rem; color: var(--muted); }
+@media (min-width: 800px) { .kit-pages { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+.kit-strip-in, .kit-feature { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.4rem; align-items: start; }
+.kit-strip-in img, .kit-feature img { width: 100%; height: auto; box-shadow: 0 10px 24px rgba(18,61,46,0.22); }
+.kit-feature { padding: 0.5rem 0 2.2rem; } .kit-feature h2, .kit-strip h2 { margin-top: 0; }
+@media (min-width: 800px) { .kit-strip-in, .kit-feature { grid-template-columns: 12rem 1fr; gap: 3rem; align-items: center; } }
+.kit-strip { border-top: 1px solid var(--line); }
+.free-row li a .inline-price { display: inline; color: inherit; }
+@media (min-width: 800px) { #how-it-works .steps { grid-template-columns: repeat(2, 1fr); } }
