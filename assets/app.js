@@ -18,6 +18,29 @@ full: {
 "Birding plan, 15 nights or more": "pXgNvvGJHpiM"
 }
 };
+/* Checkouts that open in the visitor's own currency. PAY above is the backup if one can't open. */
+var CHECKOUT = {
+deposit: "58d6ea34-28c0-4ee2-90f5-be316a637797",
+full: {
+"Trip plan, up to 7 nights": "a8e64996-925d-471b-9178-54a16b6b4599",
+"Trip plan, 8 to 14 nights": "fd9d1c30-6df0-4fe7-a149-491a33d0cedc",
+"Trip plan, 15 nights or more": "ecd84957-1079-4dad-826f-6379b30a30a8",
+"Birding plan, up to 7 nights": "8e2894a0-6056-4ce7-aabe-5dd0a244634d",
+"Birding plan, 8 to 14 nights": "3874c7ff-9651-4106-b357-7f712f28b2e5",
+"Birding plan, 15 nights or more": "655cfc25-540b-4e32-8d84-ba0075b32c74"
+}
+};
+var WIX_SITE = "db8e09d8-49f3-4cdd-a4c4-9b4aa79842f4";
+var CLIENT_ID = "e5f2f25a-19f1-4bb8-9c32-933839f622ee";
+function wixToken() {
+return fetch("https://www.wixapis.com/oauth2/token", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ clientId: CLIENT_ID, grantType: "anonymous" })
+})
+.then(function (r) { if (!r.ok) throw new Error("token"); return r.json(); })
+.then(function (t) { return t.access_token; });
+}
 var page = (window.location.pathname.split("/").pop() || "index.html");
 var footEl = document.getElementById("site-foot");
 var ctaHref = (footEl && footEl.getAttribute("data-cta")) || "plan.html#form";
@@ -100,6 +123,9 @@ KRW: ["\u20a9", "South Korean won"], MXN: ["MX$", "Mexican pesos"], BRL: ["R$", 
 COP: ["COP ", "Colombian pesos"], CLP: ["CLP ", "Chilean pesos"], PEN: ["S/ ", "Peruvian soles"]
 };
 var SUPPORTED = Object.keys(CURRENCIES);
+/* What Wix can charge a card in. Anyone else sees a guide price and pays in US dollars. */
+var CHARGE = ["USD", "CAD", "GBP", "EUR", "AUD", "NZD", "CHF", "SEK", "NOK", "DKK", "ISK", "PLN", "CZK", "HUF", "RON", "ILS", "ZAR", "AED", "SGD", "HKD", "JPY", "MXN"];
+function paysLocal(base) { return (base || "USD") === "USD" && CHARGE.indexOf(current) > -1; }
 var ZONES = [
 ["CAD", /^Canada\/|^America\/(St_Johns|Halifax|Glace_Bay|Moncton|Goose_Bay|Blanc-Sablon|Toronto|Montreal|Nipigon|Thunder_Bay|Iqaluit|Pangnirtung|Atikokan|Winnipeg|Rainy_River|Resolute|Rankin_Inlet|Regina|Swift_Current|Edmonton|Cambridge_Bay|Yellowknife|Inuvik|Vancouver|Creston|Dawson_Creek|Fort_Nelson|Whitehorse|Dawson)$/],
 ["AUD", /^Australia\//],
@@ -168,7 +194,7 @@ base = base || "USD";
 if (current === base) return money(amount, base, amount % 1 !== 0);
 var value = amount / rates[base] * rates[current];
 var step = value >= 100000 ? 1000 : value >= 10000 ? 100 : value >= 1000 ? 10 : 1;
-return "about " + money(Math.round(value / step) * step, current, false);
+return (paysLocal(base) ? "" : "about ") + money(Math.round(value / step) * step, current, false);
 }
 var afterPrices = [];
 function renderPrices() {
@@ -177,7 +203,7 @@ var els = document.querySelectorAll("[" + pair[0] + "]");
 for (var i = 0; i < els.length; i++) {
 var amount = parseFloat(els[i].getAttribute(pair[0]));
 els[i].textContent = format(amount, pair[1]);
-if (current !== pair[1] && (els[i].classList.contains("amt") || els[i].classList.contains("price-big"))) {
+if (current !== pair[1] && !paysLocal(pair[1]) && (els[i].classList.contains("amt") || els[i].classList.contains("price-big"))) {
 var real = document.createElement("small");
 real.className = "real-price";
 real.textContent = "You pay " + (pair[1] === "USD" ? "US" : "") + money(amount, pair[1], amount % 1 !== 0);
@@ -192,7 +218,11 @@ if (cell) rows[r].setAttribute("aria-label", "Choose this plan, " + format(parse
 }
 var notes = document.querySelectorAll("[data-currency-note]");
 for (var j = 0; j < notes.length; j++) {
-notes[j].hidden = current === (notes[j].getAttribute("data-currency-note") || "GBP");
+var noteBase = notes[j].getAttribute("data-currency-note") || "GBP";
+notes[j].hidden = current === noteBase;
+notes[j].textContent = paysLocal(noteBase) ?
+"You see and pay in " + CURRENCIES[current][1] + ". The exact amount is set at checkout by that day's exchange rate." :
+"Shown in your currency as a guide. You pay in " + CURRENCIES[noteBase][1] + " and your bank converts it.";
 }
 var picks = document.querySelectorAll("select[data-currency]");
 for (var k = 0; k < picks.length; k++) picks[k].value = current;
@@ -228,9 +258,41 @@ renderPrices();
 })
 .catch(function () { /* keep the rates we have */ });
 }
+/* Open the checkout in the visitor's currency. If anything fails, the link itself still works, in US dollars. */
+document.addEventListener("click", function (ev) {
+var a = ev.target.closest && ev.target.closest("a[data-checkout]");
+if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || !window.fetch) return;
+ev.preventDefault();
+if (a.getAttribute("aria-busy")) return;
+var words = a.textContent;
+a.setAttribute("aria-busy", "true");
+a.textContent = "Opening secure checkout...";
+var done = false;
+function go(url) {
+if (done) return;
+done = true;
+window.setTimeout(function () { a.textContent = words; a.removeAttribute("aria-busy"); }, 4000);
+window.location.href = url;
+}
+window.setTimeout(function () { go(a.href); }, 9000);
+wixToken()
+.then(function (tok) {
+return fetch("https://www.wixapis.com/ecom/v1/checkout-templates/" + a.getAttribute("data-checkout") + "/create-checkout-from-template", {
+method: "POST",
+headers: { "Content-Type": "application/json", "Authorization": tok },
+body: JSON.stringify({ siteId: WIX_SITE })
+});
+})
+.then(function (r) { if (!r.ok) throw new Error("checkout"); return r.json(); })
+.then(function (d) {
+var u = new URL(d.checkoutUrl);
+u.searchParams.set("currency", paysLocal("USD") ? current : "USD");
+go(u.toString());
+})
+.catch(function () { go(a.href); });
+});
 var form = document.getElementById("trip-form");
 if (!form) return;
-var CLIENT_ID = "e5f2f25a-19f1-4bb8-9c32-933839f622ee";
 var FORM_ID = "02221390-7fd2-4bb5-8b16-dd3e8300cdb8";
 var steps = form.querySelectorAll(".form-step");
 var bars = form.querySelectorAll(".progress span");
@@ -405,8 +467,8 @@ return el.value.trim();
 var DEPOSIT = 49;
 var BANDS = { "Up to 7 nights": 169, "8 to 14 nights": 209, "15 nights or more": 259 };
 function both(usd) {
-var local = current === "USD" ? "" : " (" + format(usd, "USD") + ")";
-return "$" + usd + local;
+if (paysLocal("USD")) return format(usd, "USD");
+return "$" + usd + " (" + format(usd, "USD") + ")";
 }
 function getQuote() {
 var type = value("plan_type_c1a7");
@@ -446,16 +508,19 @@ boxes[qb].hidden = !html;
 }
 form.addEventListener("change", renderQuote);
 afterPrices.push(renderQuote);
-var BUDGETS = { "Under $2,000": [2000], "$2,000 to $4,000": [2000, 4000], "$4,000 to $7,000": [4000, 7000], "Over $7,000": [7000] };
 function renderBudgets() {
+var unitName = document.querySelector("[data-currency-name]");
+if (unitName) unitName.textContent = CURRENCIES[current][1];
 var opts = form.querySelectorAll('[name="budget_pp_2c6d"] option');
 for (var o = 0; o < opts.length; o++) {
-var v = opts[o].getAttribute("value"), nums = BUDGETS[v];
-if (!nums) continue;
-opts[o].textContent = current === "USD" ? v : v + " (about " + nums.map(function (n) {
-var v2 = n / rates.USD * rates[current], unit = Math.pow(10, Math.floor(Math.log(v2) / Math.LN10) - 1);
+var v = opts[o].getAttribute("value");
+if (!v || v.indexOf("$") < 0) continue;
+var words = v.replace(/\$[\d,]+/g, function (m) {
+if (current === "USD") return m;
+var v2 = parseInt(m.replace(/\D/g, ""), 10) / rates.USD * rates[current], unit = Math.pow(10, Math.floor(Math.log(v2) / Math.LN10) - 1);
 return money(Math.round(v2 / unit) * unit, current, false);
-}).join(" to ") + ")";
+});
+opts[o].textContent = words;
 }
 }
 afterPrices.push(renderBudgets);
@@ -479,16 +544,11 @@ subscribe_e63a: value("subscribe_e63a") === true
 };
 var budget = value("budget_pp_2c6d");
 if (budget) answers.budget_pp_2c6d = budget;
-fetch("https://www.wixapis.com/oauth2/token", {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ clientId: CLIENT_ID, grantType: "anonymous" })
-})
-.then(function (r) { if (!r.ok) throw new Error("token"); return r.json(); })
+wixToken()
 .then(function (tok) {
 return fetch("https://www.wixapis.com/form-submission-service/v4/submissions", {
 method: "POST",
-headers: { "Content-Type": "application/json", "Authorization": tok.access_token },
+headers: { "Content-Type": "application/json", "Authorization": tok },
 body: JSON.stringify({ submission: { formId: FORM_ID, submissions: answers } })
 });
 })
@@ -503,9 +563,14 @@ var next = q && q.check ?
 var canPay = PAYMENTS_ON && q && !q.check;
 if (canPay) next = "<p>Pay your deposit now and your slot's reserved. Rather wait? I'll email you within 48 hours with my first thoughts and a link to pay.</p>";
 var fullCode = canPay && q.total !== null ? PAY.full[q.label] : "";
+var depositText = paysLocal("USD") ? format(DEPOSIT, "USD") : "$" + DEPOSIT;
+var fullText = q && q.total !== null ? (paysLocal("USD") ? format(Math.round(q.total * 0.9), "USD") : "$" + Math.round(q.total * 0.9)) : "";
 var pay = canPay ?
-'<div class="btn-row"><a class="btn" href="' + PAY_BASE + PAY.deposit + '">Pay my $' + DEPOSIT + " deposit</a>" +
-(fullCode ? '<a class="quiet-link" href="' + PAY_BASE + fullCode + '">Or pay in full, $' + Math.round(q.total * 0.9) + "</a>" : "") + "</div>" + (current === "USD" ? "" : '<p class="q-small">Checkout is in US dollars. The $' + DEPOSIT + " deposit is " + format(DEPOSIT, "USD") + ", and your bank converts it.</p>") : "";
+'<div class="btn-row"><a class="btn" data-checkout="' + CHECKOUT.deposit + '" href="' + PAY_BASE + PAY.deposit + '">Pay my ' + depositText + " deposit</a>" +
+(fullCode ? '<a class="quiet-link" data-checkout="' + CHECKOUT.full[q.label] + '" href="' + PAY_BASE + fullCode + '">Or pay in full, ' + fullText + "</a>" : "") + "</div>" +
+(current === "USD" ? "" : '<p class="q-small">' + (paysLocal("USD") ?
+"You pay in " + CURRENCIES[current][1] + ". The exact amount is set at checkout by today's rate." :
+"Checkout is in US dollars, and your bank converts it.") + "</p>") : "";
 form.innerHTML =
 '<div class="form-done" role="status">' +
 "<h3>Got it" + name.replace(/[<>&"]/g, "") + ". Thank you.</h3>" +
