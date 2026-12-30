@@ -121,11 +121,11 @@ alt = 'Rather plan it yourself? <a href="birding-guide.html">The Complete Birdin
 } else if (s === "dream") {
 primary = "<p>Start with my free 10-day route. It's the one I'd give a friend, with the drive times and the reasons behind it. When you've got dates, I can build the real thing around you for " + amount + ".</p>" +
 '<div class="btn-row"><a class="btn" href="route.html">See the free route</a><a class="quiet-link" href="' + planLink("trip") + '">Or plan it with me</a></div>';
-alt = 'Like planning it yourself? <a href="kit.html">The trip kit</a> has four ready-made routes for ' + price(1.27) + '.';
+alt = 'Like planning it yourself? <a href="kit.html">The trip kit</a> has four ready-made routes for ' + price(17) + '.';
 } else {
 primary = "<p>With your flights fixed, the rest needs to fit around them. That's what a trip plan does: route, hotels, drive times and every booking link, built around your arrival and departure. For your trip it's " + amount + ". A deposit of " + price(49) + " gets it started.</p>" +
 '<div class="btn-row"><a class="btn" href="' + planLink("trip") + '">Plan the rest of my trip</a></div>';
-alt = 'Rather do it yourself? <a href="kit.html">The trip kit</a> is ' + price(1.27) + ', or <a href="check.html">check your route</a> free.';
+alt = 'Rather do it yourself? <a href="kit.html">The trip kit</a> is ' + price(17) + ', or <a href="check.html">check your route</a> free.';
 }
 return '<p class="chooser-q">Here\'s where I\'d start.</p><p class="chooser-echo">' + esc(echo) + "</p>" + tips + primary +
 '<p class="chooser-alt">' + alt + "</p>" + '<button type="button" class="chooser-back" data-restart>Start again</button>';
@@ -585,11 +585,11 @@ cta = "<h3>Want it planned around your target birds?</h3><p>A birding plan turns
 '<div class="btn-row"><a class="btn" href="birding.html?plan=birding&len=' + lenCode + "&note=" + encodeURIComponent(note) + '#form">Plan my birding trip</a></div>';
 } else if (level === "good") {
 cta = "<h3>Want it turned into the real thing?</h3><p>A trip plan takes your route and adds where to stay each night, what to do each day, rain backups and every booking link, in the order to book them.</p>" +
-'<div class="btn-row"><a class="btn" href="plan.html?plan=trip&len=' + lenCode + "&note=" + encodeURIComponent(note) + '#form">Build my plan from this</a></div><p class="chooser-alt">Doing the rest yourself? <a href="kit.html">The trip kit</a> covers what to book, when, and how to choose hotels, for ' + price(1.27) + ".</p>";
+'<div class="btn-row"><a class="btn" href="plan.html?plan=trip&len=' + lenCode + "&note=" + encodeURIComponent(note) + '#form">Build my plan from this</a></div><p class="chooser-alt">Doing the rest yourself? <a href="kit.html">The trip kit</a> covers what to book, when, and how to choose hotels, for ' + price(17) + ".</p>";
 } else {
 cta = "<h3>Want me to fix it?</h3><p>Send me this route and I'll go through it: the order, the drives, where to stay, and what to book first. An itinerary check is " + price(59) + ", and your route goes over with it, so there's nothing to type again.</p>" +
 '<div class="btn-row"><a class="btn" href="plan.html?plan=check&note=' + encodeURIComponent(note) + '#form">Get my route checked</a></div>' +
-'<p class="chooser-alt">Or <a href="plan.html?plan=trip&len=' + lenCode + "&note=" + encodeURIComponent(note) + '#form">have me plan the whole trip</a>. Fixing it yourself? <a href="kit.html">The trip kit</a> is ' + price(1.27) + ".</p>";
+'<p class="chooser-alt">Or <a href="plan.html?plan=trip&len=' + lenCode + "&note=" + encodeURIComponent(note) + '#form">have me plan the whole trip</a>. Fixing it yourself? <a href="kit.html">The trip kit</a> is ' + price(17) + ".</p>";
 }
 out.hidden = false;
 out.innerHTML =
@@ -624,7 +624,7 @@ run();
 }
 if (t.hasAttribute("data-print")) window.print();
 if (t.hasAttribute("data-share")) {
-var url = location.origin + location.pathname + "?" + encodeRoute();
+var url = "https://wanderlatam.com" + location.pathname + "?" + encodeRoute();
 var text = "My Costa Rica route scored " + out.getAttribute("data-score") + "/10 on the Wander Latam route checker. What would you change?";
 var msg = out.querySelector(".share-msg");
 if (navigator.share) {
